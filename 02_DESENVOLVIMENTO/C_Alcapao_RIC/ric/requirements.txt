@@ -1,0 +1,9 @@
+# Dependências do pacote RIC (Python 3.11+)
+#
+# O núcleo — run_tests.py, main.py, graphs/topology/alphabet/channel/equivariance —
+# usa APENAS a biblioteca padrão. As dependências abaixo são necessárias apenas
+# para os experimentos com imagens (image_test, features_v3, *_test).
+
+numpy>=1.26
+Pillow>=10.0
+matplotlib>=3.8

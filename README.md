@@ -1,5 +1,7 @@
 # PIXEL
 
+![RIC tests](https://github.com/ebiossanto/PIXEL/actions/workflows/ric-tests.yml/badge.svg)
+
 > **Esteganografia em Glifos / Cifra Topológica** — introduzir uma mensagem dentro da própria
 > mensagem usando os pixels dos caracteres e outras características do texto (geometria Bézier,
 > grafos de adjacência, homologia persistente).
@@ -29,6 +31,27 @@ python run_image_test.py               # experimento com imagens (lento)
 cd ..\..\B_Glifos
 python prototipo_centroides_bezier.py  # evidência do centroide subpixel
 ```
+
+## Desenvolvimento
+
+- **`main`** — estado revisado do trabalho (documentos + provas).
+- **`dev`** — linha de desenvolvimento: novos experimentos, código e correções entram aqui e
+  são mesclados em `main` quando consolidados.
+- **CI (GitHub Actions)** — a cada *push* roda em `ubuntu-latest` com Python 3.11 e 3.12:
+  sintaxe de todos os módulos → **26 testes do núcleo** → relatório completo do RIC →
+  protótipo Bézier.
+
+```powershell
+cd 02_DESENVOLVIMENTO\C_Alcapao_RIC\ric
+pip install -r requirements.txt
+python run_tests.py        # suíte de testes (stdlib, ~2 s)
+python main.py -n 4 -q 8 --seed 42
+```
+
+Os testes cobrem invariantes matemáticas verificadas para **todos** os 64 grafos em 4 vértices:
+fórmula de Euler `β₁ = |E| − |V| + β₀`, teorema de órbita-estabilizador `|Orb|·|Stab| = |G|`,
+invariância da assinatura topológica sob permutação, métrica de distância de incidência e a
+garantia de correção de 1 erro (`d_min = 3 ⇒ t = 1`).
 
 ## Aviso
 

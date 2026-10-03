@@ -1,0 +1,61 @@
+name: RIC tests
+
+# Roda a cada push e a cada pull request: suíte de testes do núcleo RIC
+# (gráfos, topologia, alfabeto, canal, equivariância) + smoke do relatório
+# completo + protótipo Bézier da frente B.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ric-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-ric:
+    name: Núcleo RIC (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    defaults:
+      run:
+        working-directory: 02_DESENVOLVIMENTO/C_Alcapao_RIC/ric
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: 02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/requirements.txt
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verificar sintaxe de todos os módulos
+        run: python -m compileall -q .
+
+      - name: Suíte de testes do núcleo (26 testes)
+        run: python run_tests.py
+
+      - name: Relatório completo do RIC (smoke)
+        run: python main.py -n 4 -q 6 --seed 1
+
+      - name: Protótipo Bézier — evidência do centroide subpixel (frente B)
+        working-directory: 02_DESENVOLVIMENTO/B_Glifos
+        run: python prototipo_centroides_bezier.py
