@@ -33,7 +33,7 @@ PIXEL\
 │
 ├── 01_INICIO_Origem\               ← DE ONDE VEIO (4 arquivos)
 ├── 02_DESENVOLVIMENTO\             ← O QUE FOI CONSTRUÍDO (frentes A, B, C + material bruto)
-├── 03_PROVAS_e_RESULTADOS\         ← O QUE ESTÁ PROVADO/TESTADO (2 arquivos)
+├── 03_PROVAS_e_RESULTADOS\         ← O QUE ESTÁ PROVADO/TESTADO (3 arquivos)
 └── 04_PLANO_ATE_A_CONCLUSAO\       ← O QUE FAZER ATÉ TERMINAR (4 arquivos)
 ```
 
@@ -91,6 +91,7 @@ PIXEL\
 |---|---|
 | `Sintese_Rigorosa_e_Provas.md` | **Documento mais autoritativo.** Auditoria com rótulos `[DEF] [PROP] [COND] [HIP] [ENG] [ERRATA]`, separa as construções A/B/C, dá as provas e a errata **E1–E10**. É a referência para decidir o que pode ser alegado |
 | `RIC_Relatorio_Codificacao_e_Continuidade.md` | **Resultado experimental vigente da frente C** (21/09): rotação ≥ 10° falha; abordagens A e B não funcionaram em imagens. Substitui os relatórios anteriores |
+| `RIC_Resultados_Regenerados.md` | **Números da frente C regenerados do código** (03/10): enumeração, distância, alfabeto `d_min=5`, canal (51,4% a 3 erros), equivariância (41,8% vs 100%), estabilidade por 5 seeds e **errata R1**. Substitui os dois relatórios apagados |
 
 ### `04_PLANO_ATE_A_CONCLUSAO\` — o caminho até o fim
 
@@ -127,6 +128,16 @@ Todos foram verificados **byte a byte (SHA-256)** contra os backups antes da rem
 
 **Correções aplicadas:** `Cifra.md` deduplicado (9.408 → 8.966 linhas, errata E9) e
 `ric\run_image_test.py` com caminho antigo hardcoded corrigido para usar o diretório do próprio script.
+
+**Recuperação (03/10):** os números únicos dos dois relatórios RIC apagados foram
+**regenerados a partir do código** e estão em
+`03_PROVAS_e_RESULTADOS\RIC_Resultados_Regenerados.md` — todos reproduziram
+exatamente (51,4% a 3 erros; 41,8% vs 100% na equivariância), com **errata R1**
+sobre a média da distância. Nada depende mais do disco externo.
+
+**Limpeza da pasta de origem (03/10):** os mesmos 4 `.md` e o `__pycache__` também
+foram removidos de `...\Desktop\Imaginação\Cifra\pesquisa cifra\`; a verificação
+SHA-256 confirmou backup idêntico no disco `E:\` antes da remoção.
 
 ---
 
