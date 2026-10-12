@@ -207,6 +207,36 @@ def test_snapshot_antigo_deriva_e_informativa(ambiente):
     assert corrente["arquivos_com_falha"], corrente
 
 
+def test_exclusoes_valem_em_qualquer_nivel():
+    """Regressão do incidente de 12/10: caches/venv/.git valem em QUALQUER nível.
+
+    Um `.pytest_cache/` aninhado (`02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/`) foi
+    hasheado por acidente no manifesto_0002; depois que os caches foram limpos,
+    `verificar --tudo` acusou "ausente" — falso alarme que esconde um problema real.
+    """
+    for caminho in (
+        ".venv/Lib/site-packages/numpy/__pycache__/x.pyc",
+        "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/README.md",
+        "a/b/c/__pycache__/mod.pyc",
+        ".git/objects/ab/cdef",
+        "evidencias/cadeia/manifesto_0001.json",
+        "evidencias/chaves/chave_ed25519_pixel.pem",
+    ):
+        assert cc._excluido(caminho), caminho
+
+    # arquivos de evidência NÃO podem ser excluídos
+    for caminho in (
+        "scripts/auditoria_codec.py",
+        "evidencias/auditoria_codec_2026-10-12.json",
+        "03_PROVAS_e_RESULTADOS/execucoes/suite_final_2026-10-12.log",
+    ):
+        assert not cc._excluido(caminho), caminho
+
+    # os .pyc versionados de propósito também ficam fora do MANIFESTO (o git é quem
+    # os protege; o manifesto protege a prova)
+    assert cc._excluido("02_DESENVOLVIMENTO/B_Glifos/codec_glifos/bezier.pyc")
+
+
 def test_chave_publica_e_publica_e_sobrevive_a_um_clone():
     """Duas condições falseáveis para a verificação funcionar em OUTRA máquina:
 

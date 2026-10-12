@@ -56,26 +56,6 @@
       "sha256": "f25bdc6f0e383a602cc5606b52496380dc439ea29b0652ee2d996acd7d1d54a4"
     },
     {
-      "bytes": 37,
-      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
-    },
-    {
-      "bytes": 191,
-      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/CACHEDIR.TAG",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
-    },
-    {
-      "bytes": 302,
-      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
-    },
-    {
-      "bytes": 1528,
-      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/v/cache/nodeids",
-      "sha256": "cb601b0a665a2af7c7a8550f78c346a6f36bd6995b81b4b71efc14db2ad4662f"
-    },
-    {
       "bytes": 89990,
       "path": "02_DESENVOLVIMENTO/B_Glifos/Cifra Alçapao pixel.md",
       "sha256": "d1f1337656c27bc5ac78399322dd61dad83cfc3007f19ad5ce6d2020ee5e39d4"
@@ -631,9 +611,9 @@
       "sha256": "573cce4b8ed11cb5d79076212cea741bb62dfde3c716e421ae3ca6d7292e08ad"
     },
     {
-      "bytes": 15593,
+      "bytes": 15949,
       "path": "scripts/cadeia_custodia.py",
-      "sha256": "ebecdf23b1b37c8c5f4bb82f00774442441eb5ceead0e2f78558096aad08f931"
+      "sha256": "68588f5fb3859670eaf7d33d60edadc208cb29dd658d55ac09a5969795624978"
     },
     {
       "bytes": 3975,
@@ -666,24 +646,24 @@
       "sha256": "59b6b0d30e36e6973bea4e1e77b5b3e384e26e53e6a91c95fe6ece2cf370e322"
     },
     {
-      "bytes": 9165,
+      "bytes": 10435,
       "path": "tests/test_cadeia_custodia.py",
-      "sha256": "cc78fb58b270e92f04f888bd5adca286d24aa4b26b399c0937f21859d0de03b1"
+      "sha256": "48aefe47641d1cd4c0abf298ebf3a45984f80cae5619642f6eb83cdb64a3f527"
     }
   ],
   "assinatura": {
     "algoritmo": "Ed25519",
-    "assinado_utc": "2026-10-12T17:29:29Z",
-    "assinatura_b64": "ANTcbpti7MfQ7N4Pzw0/4AvSblT4wJRuWdPflC/mDn7lH/4/bRtdFK0Ydh3sb9ZqjNdAXjxnQ0cDFb1NBTSqDw==",
+    "assinado_utc": "2026-10-12T17:44:56Z",
+    "assinatura_b64": "PefeIPOb6uw1gR/sKsqDrUDPtGemrmWuzVRj/HnSnRBvHMzOYiMUwe27Y9gy9k/i2OkG/eONml8U2NRzivZ6BQ==",
     "chave_publica_sha256": "aab6b2bc6901e4b8fa319e0fd07fd2bd7a4920c7959a77b85b6e34e7e20a4b95"
   },
-  "gerado_utc": "2026-10-12T17:29:29Z",
-  "n_arquivos": 133,
+  "gerado_utc": "2026-10-12T17:44:56Z",
+  "n_arquivos": 129,
   "prev_hash": "f5b756bfea0858eb1b09236471e2ef0f9064b54171bb22fd69212f289c5b7eb3",
   "raizes": [
     "."
   ],
-  "resumo": "1ed13eb52130f910ab2e9fa912b4baea7e7c8889ec2cd20ef92d9ec42d5e72e6",
-  "rotulo": "estado final 2026-10-12: codec recuperado, auditoria 2x (11 PASS/2 REFUTADO), matriz de canais, rotacao refutada, suite 29+1 testes, chave publica versionada",
+  "resumo": "4fb165546e834509a8ee80f058bc611e6995ecac56486e56361e22d41ce97e0c",
+  "rotulo": "estado final 2026-10-12: caches fora do manifesto (exclusao por diretorio em qualquer nivel), codec recuperado, auditoria 2x, suite 30 testes",
   "seq": 2
 }

@@ -70,20 +70,23 @@ PRIV_FORA = DIR_FORA_REPO / "chave_ed25519_pixel.pem"
 PUB_REPO = PUB_DIR / "chave_ed25519_pixel.pem"
 FPR_REPO = PUB_DIR / "chave_ed25519_pixel.fpr.txt"
 
-# Arquivos que nunca entram no manifesto (variáveis de execução e a própria cadeia).
+# Arquivos que nunca entram no manifesto (variáveis de execução, caches e a própria
+# cadeia). Exclusão de diretório vale em QUALQUER nível do caminho — não só na raiz:
+# em 12/10 um `.pytest_cache/` aninhado (02_DESENVOLVIMENTO/B_Glifos/) foi hasheado
+# por acidente e a limpeza de caches depois fez `verificar --tudo` acusar "ausente".
 EXCLUIR_PREFIXOS = (
     "evidencias/cadeia/",
     "evidencias/chaves/",
-    ".git/",
-    ".venv/",
-    "__pycache__/",
-    ".pytest_cache/",
 )
+EXCLUIR_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache"}
 EXCLUIR_SUFIXOS = (".pyc", ".pyo", ".pem")
 
 
 def _excluido(rel: str) -> bool:
     rel = rel.replace("\\", "/")
+    partes = rel.split("/")
+    if any(p in EXCLUIR_DIRS for p in partes[:-1]):
+        return True
     return rel.startswith(EXCLUIR_PREFIXOS) or rel.endswith(EXCLUIR_SUFIXOS)
 
 
