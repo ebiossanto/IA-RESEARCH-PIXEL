@@ -1,0 +1,118 @@
+# dis de reedsolomon.cpython-312.pyc
+# sha256=662021edb117403661e73f788186459db165f1bb4d2be529b6771b341126014e
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ('Reed-Solomon sobre GF(2^8) — codificador systematic + decoder PGZ/Chien/Forney.\n\nImplementação própria (sem dependência de biblioteca) para que o projeto seja\nauditável de ponta a ponta. O decoder é o clássico:\n\n* síndromes S_j = r(α^j), j = 0..nsimbolos-1;\n* matriz de **Peterson-Gorenstein-Zierler** (PGZ) para o grau do localizador;\n* **Chien search** para as raízes (localização dos erros);\n* **Forney** para a magnitude de cada erro.\n\nGarantia de distância mínima\n-----------------------------\nO gerador é o produto de ``nsimbolos`` raízes consecutivas α^0..α^(nsimbolos-1).\nTodo codeword é múltiplo de g(x), logo é anulado por α^0..α^(nsimbolos-1);\nqualquer diferença de dois codewords tem peso ≥ nsimbolos+1. Logo\n\n    d_min ≥ nsimbolos + 1 = n − k + 1            [GARANTIDO POR CONSTRUÇÃO]\n\ne o código corrige qualquer padrão com até t = ⌊(d_min−1)/2⌋ = ⌊nsimbolos/2⌋\nerros de símbolo — inclusive erros consecutivos. Isso é propriedade\nmatemática do construtor, **não** um resultado empírico deste módulo; os\ntestes abaixo verificam que a implementação obedece à garantia (falsificável).\n\nHonestidade do veredito\n-----------------------\nDecoder que falha **nunca** devolve uma mensagem silenciosamente errada:\nou corrige e revalida, ou rejeita. Em erro > t o PGZ produz um sistema\nsingular ou Chien encontra nº de raízes ≠ grau do localizador — ambos casos\ncausam rejeição. Uma *possibilidade teórica* permanece: um padrão com > t\nerros poderia, em princípio, produzir localizador e magnitudes coerentes e\ngerar um codeword válido **diferente** do enviado (erro indetectável). É a\ncondição clássica de erro não observável do RS; este módulo reporta quando\nacontece nos testes (``aceitacao_com_mensagem_errada``). O canal de voz que\nproduz padrões adversariais acima de t é justamente o que a Fase 1 do plano\nmede.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 38           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 40          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('dataclass',))
+             22 IMPORT_NAME              3 (dataclasses)
+             24 IMPORT_FROM              4 (dataclass)
+             26 STORE_NAME               4 (dataclass)
+             28 POP_TOP
+
+ 41          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               4 (('Sequence',))
+             34 IMPORT_NAME              5 (typing)
+             36 IMPORT_FROM              6 (Sequence)
+             38 STORE_NAME               6 (Sequence)
+             40 POP_TOP
+
+ 43          42 LOAD_CONST               5 (1)
+             44 LOAD_CONST               6 (('gf256',))
+             46 IMPORT_NAME              7
+             48 IMPORT_FROM              8 (gf256)
+             50 STORE_NAME               8 (gf256)
+             52 POP_TOP
+
+ 45          54 BUILD_LIST               0
+             56 LOAD_CONST               7 (('ReedSolomon', 'ResultadoCorrecao', 'sanidade'))
+             58 LIST_EXTEND              1
+             60 STORE_NAME               9 (__all__)
+
+ 47          62 LOAD_NAME                8 (gf256)
+             64 LOAD_ATTR               20 (GERADOR)
+             84 STORE_NAME              11 (_PRIMITIVO)
+
+ 50          86 LOAD_CONST              21 (('p', 'Sequence[int]', 'q', 'Sequence[int]', 'return', 'list[int]'))
+             88 LOAD_CONST               8 (<code object _poly_mul at 0x0000019C38F3F120, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 50>)
+             90 MAKE_FUNCTION            4 (annotations)
+             92 STORE_NAME              12 (_poly_mul)
+
+ 61          94 LOAD_CONST              22 (('p', 'Sequence[int]', 'x', 'int', 'return', 'int'))
+             96 LOAD_CONST               9 (<code object _poly_eval at 0x0000019C3963D020, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 61>)
+             98 MAKE_FUNCTION            4 (annotations)
+            100 STORE_NAME              13 (_poly_eval)
+
+ 69         102 PUSH_NULL
+            104 LOAD_NAME                4 (dataclass)
+            106 LOAD_CONST              10 (True)
+            108 KW_NAMES                11 (('frozen',))
+            110 CALL                     1
+
+ 70         118 PUSH_NULL
+            120 LOAD_BUILD_CLASS
+            122 LOAD_CONST              12 (<code object ResultadoCorrecao at 0x0000019C3959BE30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 69>)
+            124 MAKE_FUNCTION            0
+            126 LOAD_CONST              13 ('ResultadoCorrecao')
+            128 CALL                     2
+
+ 69         136 CALL                     0
+
+ 70         144 STORE_NAME              14 (ResultadoCorrecao)
+
+ 77         146 PUSH_NULL
+            148 LOAD_BUILD_CLASS
+            150 LOAD_CONST              14 (<code object ReedSolomon at 0x0000019C3963D350, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 77>)
+            152 MAKE_FUNCTION            0
+            154 LOAD_CONST              15 ('ReedSolomon')
+            156 CALL                     2
+            164 STORE_NAME              15 (ReedSolomon)
+
+199         166 LOAD_CONST              23 (('M', 'list[list[int]]', 'b', 'list[int]', 'return', 'list[int] | None'))
+            168 LOAD_CONST              16 (<code object _resolver_sistema at 0x0000019C39427940, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 199>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              16 (_resolver_sistema)
+
+228         174 NOP
+
+229         176 NOP
+
+228         178 LOAD_CONST              24 ((64, 32, 400, 20261011))
+
+229         180 NOP
+
+228         182 NOP
+
+229         184 NOP
+
+228         186 LOAD_CONST              25 (('n', 'int', 'k', 'int', 'n_ensaios', 'int', 'semente', 'int', 'return', 'dict'))
+            188 LOAD_CONST              17 (<code object sanidade at 0x0000019C3922C7A0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 228>)
+            190 MAKE_FUNCTION            5 (defaults, annotations)
+            192 STORE_NAME              17 (sanidade)
+
+326         194 LOAD_CONST              26 (('return', 'bool'))
+            196 LOAD_CONST              18 (<code object teste at 0x0000019C3944CAB0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\reedsolomon.py", line 326>)
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              18 (teste)
+
+361         202 LOAD_NAME               19 (__name__)
+            204 LOAD_CONST              19 ('__main__')
+            206 COMPARE_OP              40 (==)
+            210 POP_JUMP_IF_FALSE        8 (to 228)
+
+362         212 PUSH_NULL
+            214 LOAD_NAME               18 (teste)
+            216 CALL                     0
+            224 POP_TOP
+            226 RETURN_CONST            20 (None)
+
+361     >>  228 RETURN_CONST            20 (None)

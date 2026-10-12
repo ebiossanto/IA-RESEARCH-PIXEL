@@ -1,0 +1,876 @@
+# dis de bezier.cpython-312.pyc
+# sha256=ef99fd0fb4b322d54f07834e9842da6b0a33b1dbb7a6fc48b8e1f6a04b2dd312
+  0           0 RESUME                   0
+
+  2           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Geometria Bézier e fonte procedural canônica do PIXEL.\n\nPor que uma fonte procedural e não uma fonte TTF do sistema\n----------------------------------------------------------\nToda a construção da frente B modula **pontos de controle Bézier**. Se\nusássemos `arial.ttf` do sistema, o resultado do experimento dependeria da\nfonte instalada, da versão do FreeType e do sistema operacional - isto é, o\nexperimento deixaria de ser reproduzível por um terceiro independente\n(critério S6 do plano V1) e nenhuma evidência gerada seria comparável entre\nmáquinas.\n\nPortanto: a geometria dos glifos é **declarada neste arquivo**, em uma grade\ncanônica, e convertida em segmentos cúbicos por interpolação de\nCatmull-Rom. O resultado é 100 % determinístico: mesmo entrada, mesma imagem,\nbyte a byte, em qualquer máquina. As únicas dependências externas são numpy e\nPillow (versões fixadas em `requirements.txt`).\n\nConvenções (idênticas a `Espaço dos glifos pixel.md` §1)\n--------------------------------------------------------\n* Grade do em-quadrado: ``x ∈ [0, 4]``, ``y ∈ [0, 6]`` com ``y`` para baixo.\n* Função de intensidade ``g : Ω → [0,1]`` com **tinta = 1** (preto = 1).\n* A imagem rasterizada devolvida por :func:`rasterizar_glifo` segue essa\n  convenção. Quando for salvar em PNG/PIL, use :func:`para_pil_L`.\n\nSegmentos cúbicos\n-----------------\nCada traço é uma sequência de nós (esqueleto). Os nós são convertidos em\nsegmentos cúbicos ``B(t) = (1-t)³P₀ + 3(1-t)²tP₁ + 3(1-t)t²P₂ + t³P₃``\npela fórmula de Catmull-Rom→Bézier com parâmetro de tensão ``τ``:\n\n    P₁ = P₀ + (P_k - P_{k-1}) · τ / 3\n    P₂ = P₃ - (P_{k+2} - P_k) · τ / 3\n\ncom τ = 1 por padrão (Catmull-Rom padrão). Isso garante que **todo** traço -\ninclusive os retos - seja um segmento cúbico, de modo que o eixo de modulação\n"deslocamento de ponto de controle" esteja sempre bem definido.\n\nAutor da ideia do projeto: Euzébio Soares Dos Santos.\nMódulo de engenharia: gerado em 2026-10-11, revisto na mesma data.\n')
+              6 STORE_NAME               0 (__doc__)
+
+ 42           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 44          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (('dataclass', 'field', 'replace'))
+             24 IMPORT_NAME              3 (dataclasses)
+             26 IMPORT_FROM              4 (dataclass)
+             28 STORE_NAME               4 (dataclass)
+             30 IMPORT_FROM              5 (field)
+             32 STORE_NAME               5 (field)
+             34 IMPORT_FROM              6 (replace)
+             36 STORE_NAME               6 (replace)
+             38 POP_TOP
+
+ 45          40 LOAD_CONST               1 (0)
+             42 LOAD_CONST               4 (('Iterable', 'Sequence'))
+             44 IMPORT_NAME              7 (typing)
+             46 IMPORT_FROM              8 (Iterable)
+             48 STORE_NAME               8 (Iterable)
+             50 IMPORT_FROM              9 (Sequence)
+             52 STORE_NAME               9 (Sequence)
+             54 POP_TOP
+
+ 47          56 LOAD_CONST               1 (0)
+             58 LOAD_CONST               5 (None)
+             60 IMPORT_NAME             10 (numpy)
+             62 STORE_NAME              11 (np)
+
+ 48          64 LOAD_CONST               1 (0)
+             66 LOAD_CONST               6 (('Image', 'ImageDraw'))
+             68 IMPORT_NAME             12 (PIL)
+             70 IMPORT_FROM             13 (Image)
+             72 STORE_NAME              13 (Image)
+             74 IMPORT_FROM             14 (ImageDraw)
+             76 STORE_NAME              14 (ImageDraw)
+             78 POP_TOP
+
+ 50          80 BUILD_LIST               0
+             82 LOAD_CONST               7 (('Ponto', 'SegmentoCubico', 'Traçado', 'GLIFOS', 'catmull_rom_para_bezier', 'avaliar_cubica', 'amostrar_traçado', 'esqueleto_para_segmentos', 'modular_segmentos', 'rasterizar_glifo', 'para_pil_L', 'obter_glifo', 'LARGURA_EM', 'ALTURA_EM'))
+             84 LIST_EXTEND              1
+             86 STORE_NAME              15 (__all__)
+
+ 67          88 LOAD_NAME               16 (tuple)
+             90 LOAD_NAME               17 (float)
+             92 LOAD_NAME               17 (float)
+             94 BUILD_TUPLE              2
+             96 BINARY_SUBSCR
+            100 STORE_NAME              18 (Ponto)
+
+ 69         102 LOAD_CONST               8 (4.0)
+            104 STORE_NAME              19 (LARGURA_EM)
+
+ 70         106 LOAD_CONST               9 (6.0)
+            108 STORE_NAME              20 (ALTURA_EM)
+
+ 74         110 LOAD_CONST              10 (1.0)
+            112 STORE_NAME              21 (TAU_PADRAO)
+
+ 80         114 PUSH_NULL
+            116 LOAD_NAME                4 (dataclass)
+            118 LOAD_CONST              11 (True)
+            120 KW_NAMES                12 (('frozen',))
+            122 CALL                     1
+
+ 81         130 PUSH_NULL
+            132 LOAD_BUILD_CLASS
+            134 LOAD_CONST              13 (<code object SegmentoCubico at 0x0000019C395762A0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 80>)
+            136 MAKE_FUNCTION            0
+            138 LOAD_CONST              14 ('SegmentoCubico')
+            140 CALL                     2
+
+ 80         148 CALL                     0
+
+ 81         156 STORE_NAME              22 (SegmentoCubico)
+
+123         158 PUSH_NULL
+            160 LOAD_NAME                4 (dataclass)
+            162 LOAD_CONST              11 (True)
+            164 KW_NAMES                12 (('frozen',))
+            166 CALL                     1
+
+124         174 PUSH_NULL
+            176 LOAD_BUILD_CLASS
+            178 LOAD_CONST              15 (<code object Traçado at 0x0000019C39598430, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 123>)
+            180 MAKE_FUNCTION            0
+            182 LOAD_CONST              16 ('Traçado')
+            184 CALL                     2
+
+123         192 CALL                     0
+
+124         200 STORE_NAME              23 (Traçado)
+
+136         202 LOAD_NAME               21 (TAU_PADRAO)
+
+135         204 BUILD_TUPLE              1
+
+136         206 NOP
+
+135         208 NOP
+
+136         210 NOP
+
+135         212 LOAD_CONST             130 (('nós', 'Sequence[Ponto]', 'fechado', 'bool', 'tau', 'float', 'return', 'list[tuple[Ponto, Ponto, Ponto, Ponto]]'))
+            214 LOAD_CONST              17 (<code object catmull_rom_para_bezier at 0x0000019C39458D80, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 135>)
+            216 MAKE_FUNCTION            5 (defaults, annotations)
+            218 STORE_NAME              24 (catmull_rom_para_bezier)
+
+162         220 LOAD_CONST             131 (('seg', 'tuple[Ponto, Ponto, Ponto, Ponto]', 't', 'np.ndarray', 'return', 'np.ndarray'))
+            222 LOAD_CONST              18 (<code object avaliar_cubica at 0x0000019C395C13B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 162>)
+            224 MAKE_FUNCTION            4 (annotations)
+            226 STORE_NAME              25 (avaliar_cubica)
+
+170         228 LOAD_CONST             132 ((200,))
+            230 LOAD_CONST             133 (('segs', 'Iterable[SegmentoCubico]', 'por_segmento', 'int', 'return', 'np.ndarray'))
+            232 LOAD_CONST              19 (<code object amostrar_traçado at 0x0000019C38EEB690, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 170>)
+            234 MAKE_FUNCTION            5 (defaults, annotations)
+            236 STORE_NAME              26 (amostrar_traçado)
+
+181         238 LOAD_NAME               21 (TAU_PADRAO)
+            240 BUILD_TUPLE              1
+            242 LOAD_CONST             134 (('traços', 'Sequence[Traçado]', 'tau', 'float', 'return', 'list[SegmentoCubico]'))
+            244 LOAD_CONST              20 (<code object esqueleto_para_segmentos at 0x0000019C39591990, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 181>)
+            246 MAKE_FUNCTION            5 (defaults, annotations)
+            248 STORE_NAME              27 (esqueleto_para_segmentos)
+
+198         250 NOP
+
+199         252 NOP
+
+200         254 NOP
+
+195         256 LOAD_CONST             135 ((1.0, 0.0, None))
+
+196         258 NOP
+
+195         260 NOP
+
+197         262 NOP
+
+195         264 NOP
+
+198         266 NOP
+
+195         268 NOP
+
+199         270 NOP
+
+195         272 NOP
+
+200         274 NOP
+
+195         276 NOP
+
+201         278 NOP
+
+195         280 LOAD_CONST             136 (('segs', 'Sequence[SegmentoCubico]', 'delta', 'Ponto', 'fator_espessura', 'float', 'tangente_inclinacao', 'float', 'centro_em', 'Ponto | None', 'return', 'list[SegmentoCubico]'))
+            282 LOAD_CONST              22 (<code object modular_segmentos at 0x0000019C39591B60, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 195>)
+            284 MAKE_FUNCTION            5 (defaults, annotations)
+            286 STORE_NAME              28 (modular_segmentos)
+
+226         288 LOAD_NAME                4 (dataclass)
+
+227         290 PUSH_NULL
+            292 LOAD_BUILD_CLASS
+            294 LOAD_CONST              23 (<code object Renderização at 0x0000019C39576630, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 226>)
+            296 MAKE_FUNCTION            0
+            298 LOAD_CONST              24 ('Renderização')
+            300 CALL                     2
+
+226         308 CALL                     0
+
+227         316 STORE_NAME              29 (Renderização)
+
+240         318 LOAD_CONST              25 (0.24)
+            320 STORE_NAME              30 (_ESPESSURA_NORM)
+
+243         322 LOAD_CONST             137 (('render', 'Renderização', 'return', 'Image.Image'))
+            324 LOAD_CONST              26 (<code object para_pil_L at 0x0000019C395C1550, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 243>)
+            326 MAKE_FUNCTION            4 (annotations)
+            328 STORE_NAME              31 (para_pil_L)
+
+255         330 LOAD_CONST             138 ((1.0, False))
+            332 LOAD_CONST             139 (('nós', 'Sequence[Ponto]', 'largura', 'float', 'fechado', 'bool', 'return', 'Traçado'))
+            334 LOAD_CONST              27 (<code object _T at 0x0000019C3ADF0230, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 255>)
+            336 MAKE_FUNCTION            5 (defaults, annotations)
+            338 STORE_NAME              32 (_T)
+
+262         340 BUILD_MAP                0
+
+263         342 LOAD_CONST              28 ('A')
+            344 PUSH_NULL
+            346 LOAD_NAME               32 (_T)
+            348 BUILD_LIST               0
+            350 LOAD_CONST              29 (((0, 6), (2, 0), (4, 6)))
+            352 LIST_EXTEND              1
+            354 CALL                     1
+            362 PUSH_NULL
+            364 LOAD_NAME               32 (_T)
+            366 LOAD_CONST              30 ((0.9, 3.6))
+            368 LOAD_CONST              31 ((3.1, 3.6))
+            370 BUILD_LIST               2
+            372 CALL                     1
+            380 BUILD_TUPLE              2
+
+262         382 MAP_ADD                  1
+
+264         384 LOAD_CONST              32 ('B')
+            386 PUSH_NULL
+            388 LOAD_NAME               32 (_T)
+            390 LOAD_CONST              33 ((0, 0))
+            392 LOAD_CONST              34 ((0, 6))
+            394 BUILD_LIST               2
+            396 CALL                     1
+
+265         404 PUSH_NULL
+            406 LOAD_NAME               32 (_T)
+            408 BUILD_LIST               0
+            410 LOAD_CONST              35 (((0, 0), (2.4, 0), (3.5, 1.0), (2.4, 3.0), (0, 3.0)))
+            412 LIST_EXTEND              1
+            414 CALL                     1
+
+266         422 PUSH_NULL
+            424 LOAD_NAME               32 (_T)
+            426 BUILD_LIST               0
+            428 LOAD_CONST              36 (((0, 3.0), (2.9, 3.0), (4.0, 4.4), (2.9, 6.0), (0, 6.0)))
+            430 LIST_EXTEND              1
+            432 CALL                     1
+
+264         440 BUILD_TUPLE              3
+
+262         442 MAP_ADD                  1
+
+267         444 LOAD_CONST              37 ('C')
+            446 PUSH_NULL
+            448 LOAD_NAME               32 (_T)
+            450 BUILD_LIST               0
+            452 LOAD_CONST              38 (((4, 1.1), (3, 0), (1, 0), (0, 1.1), (0, 4.9), (1, 6), (3, 6), (4, 4.9)))
+            454 LIST_EXTEND              1
+            456 CALL                     1
+            464 BUILD_TUPLE              1
+
+262         466 MAP_ADD                  1
+
+268         468 LOAD_CONST              39 ('D')
+            470 PUSH_NULL
+            472 LOAD_NAME               32 (_T)
+            474 LOAD_CONST              33 ((0, 0))
+            476 LOAD_CONST              34 ((0, 6))
+            478 BUILD_LIST               2
+            480 CALL                     1
+            488 PUSH_NULL
+            490 LOAD_NAME               32 (_T)
+            492 BUILD_LIST               0
+            494 LOAD_CONST              40 (((0, 0), (2.8, 0), (4, 1.5), (4, 4.5), (2.8, 6), (0, 6)))
+            496 LIST_EXTEND              1
+            498 CALL                     1
+            506 BUILD_TUPLE              2
+
+262         508 MAP_ADD                  1
+
+269         510 LOAD_CONST              41 ('E')
+            512 PUSH_NULL
+            514 LOAD_NAME               32 (_T)
+            516 LOAD_CONST              33 ((0, 0))
+            518 LOAD_CONST              34 ((0, 6))
+            520 BUILD_LIST               2
+            522 CALL                     1
+            530 PUSH_NULL
+            532 LOAD_NAME               32 (_T)
+            534 LOAD_CONST              33 ((0, 0))
+            536 LOAD_CONST              42 ((3.5, 0))
+            538 BUILD_LIST               2
+            540 CALL                     1
+            548 PUSH_NULL
+            550 LOAD_NAME               32 (_T)
+            552 LOAD_CONST              43 ((0, 3))
+            554 LOAD_CONST              44 ((3.0, 3))
+            556 BUILD_LIST               2
+            558 CALL                     1
+            566 PUSH_NULL
+            568 LOAD_NAME               32 (_T)
+            570 LOAD_CONST              34 ((0, 6))
+            572 LOAD_CONST              45 ((3.5, 6))
+            574 BUILD_LIST               2
+            576 CALL                     1
+            584 BUILD_TUPLE              4
+
+262         586 MAP_ADD                  1
+
+270         588 LOAD_CONST              46 ('F')
+            590 PUSH_NULL
+            592 LOAD_NAME               32 (_T)
+            594 LOAD_CONST              33 ((0, 0))
+            596 LOAD_CONST              34 ((0, 6))
+            598 BUILD_LIST               2
+            600 CALL                     1
+            608 PUSH_NULL
+            610 LOAD_NAME               32 (_T)
+            612 LOAD_CONST              33 ((0, 0))
+            614 LOAD_CONST              42 ((3.5, 0))
+            616 BUILD_LIST               2
+            618 CALL                     1
+            626 PUSH_NULL
+            628 LOAD_NAME               32 (_T)
+            630 LOAD_CONST              43 ((0, 3))
+            632 LOAD_CONST              44 ((3.0, 3))
+            634 BUILD_LIST               2
+            636 CALL                     1
+            644 BUILD_TUPLE              3
+
+262         646 MAP_ADD                  1
+
+271         648 LOAD_CONST              47 ('G')
+            650 PUSH_NULL
+            652 LOAD_NAME               32 (_T)
+            654 BUILD_LIST               0
+            656 LOAD_CONST              48 (((4, 1.1), (3, 0), (1, 0), (0, 1.1), (0, 4.9), (1, 6), (3, 6), (4, 4.9), (4, 3.0), (2.4, 3.0)))
+            658 LIST_EXTEND              1
+            660 CALL                     1
+            668 BUILD_TUPLE              1
+
+262         670 MAP_ADD                  1
+
+272         672 LOAD_CONST              49 ('H')
+            674 PUSH_NULL
+            676 LOAD_NAME               32 (_T)
+            678 LOAD_CONST              33 ((0, 0))
+            680 LOAD_CONST              34 ((0, 6))
+            682 BUILD_LIST               2
+            684 CALL                     1
+            692 PUSH_NULL
+            694 LOAD_NAME               32 (_T)
+            696 LOAD_CONST              50 ((4, 0))
+            698 LOAD_CONST              51 ((4, 6))
+            700 BUILD_LIST               2
+            702 CALL                     1
+            710 PUSH_NULL
+            712 LOAD_NAME               32 (_T)
+            714 LOAD_CONST              43 ((0, 3))
+            716 LOAD_CONST              52 ((4, 3))
+            718 BUILD_LIST               2
+            720 CALL                     1
+            728 BUILD_TUPLE              3
+
+262         730 MAP_ADD                  1
+
+273         732 LOAD_CONST              53 ('I')
+            734 PUSH_NULL
+            736 LOAD_NAME               32 (_T)
+            738 LOAD_CONST              54 ((1, 0))
+            740 LOAD_CONST              55 ((3, 0))
+            742 BUILD_LIST               2
+            744 CALL                     1
+            752 PUSH_NULL
+            754 LOAD_NAME               32 (_T)
+            756 LOAD_CONST              56 ((2, 0))
+            758 LOAD_CONST              57 ((2, 6))
+            760 BUILD_LIST               2
+            762 CALL                     1
+            770 PUSH_NULL
+            772 LOAD_NAME               32 (_T)
+            774 LOAD_CONST              58 ((1, 6))
+            776 LOAD_CONST              59 ((3, 6))
+            778 BUILD_LIST               2
+            780 CALL                     1
+            788 BUILD_TUPLE              3
+
+262         790 MAP_ADD                  1
+
+274         792 LOAD_CONST              60 ('J')
+            794 PUSH_NULL
+            796 LOAD_NAME               32 (_T)
+            798 BUILD_LIST               0
+            800 LOAD_CONST              61 (((3.2, 0), (3.2, 4.6), (2.4, 6), (1.2, 6), (0.2, 4.8), (0.2, 4.0)))
+            802 LIST_EXTEND              1
+            804 CALL                     1
+            812 BUILD_TUPLE              1
+
+262         814 MAP_ADD                  1
+
+275         816 LOAD_CONST              62 ('K')
+            818 PUSH_NULL
+            820 LOAD_NAME               32 (_T)
+            822 LOAD_CONST              33 ((0, 0))
+            824 LOAD_CONST              34 ((0, 6))
+            826 BUILD_LIST               2
+            828 CALL                     1
+            836 PUSH_NULL
+            838 LOAD_NAME               32 (_T)
+            840 LOAD_CONST              63 ((3.6, 0))
+            842 LOAD_CONST              64 ((0.2, 3.2))
+            844 BUILD_LIST               2
+            846 CALL                     1
+            854 PUSH_NULL
+            856 LOAD_NAME               32 (_T)
+            858 LOAD_CONST              65 ((1.3, 2.2))
+            860 LOAD_CONST              66 ((4.0, 6))
+            862 BUILD_LIST               2
+            864 CALL                     1
+            872 BUILD_TUPLE              3
+
+262         874 MAP_ADD                  1
+
+276         876 LOAD_CONST              67 ('L')
+            878 PUSH_NULL
+            880 LOAD_NAME               32 (_T)
+            882 BUILD_LIST               0
+            884 LOAD_CONST              68 (((0, 0), (0, 6), (3.5, 6)))
+            886 LIST_EXTEND              1
+            888 CALL                     1
+            896 BUILD_TUPLE              1
+
+262         898 MAP_ADD                  1
+
+277         900 LOAD_CONST              69 ('M')
+            902 PUSH_NULL
+            904 LOAD_NAME               32 (_T)
+            906 BUILD_LIST               0
+            908 LOAD_CONST              70 (((0, 6), (0, 0), (2, 3.2), (4, 0), (4, 6)))
+            910 LIST_EXTEND              1
+            912 CALL                     1
+            920 BUILD_TUPLE              1
+
+262         922 MAP_ADD                  1
+
+278         924 LOAD_CONST              71 ('N')
+            926 PUSH_NULL
+            928 LOAD_NAME               32 (_T)
+            930 BUILD_LIST               0
+            932 LOAD_CONST              72 (((0, 6), (0, 0), (4, 6), (4, 0)))
+            934 LIST_EXTEND              1
+            936 CALL                     1
+            944 BUILD_TUPLE              1
+
+262         946 MAP_ADD                  1
+
+279         948 LOAD_CONST              73 ('O')
+            950 PUSH_NULL
+            952 LOAD_NAME               32 (_T)
+            954 BUILD_LIST               0
+            956 LOAD_CONST              74 (((2, 0), (0.85, 0.23), (0.3, 1.4), (0.3, 4.6), (0.85, 5.77), (2, 6), (3.15, 5.77), (3.7, 4.6), (3.7, 1.4), (3.15, 0.23)))
+            958 LIST_EXTEND              1
+
+280         960 LOAD_CONST              11 (True)
+
+279         962 KW_NAMES                75 (('fechado',))
+            964 CALL                     2
+            972 BUILD_TUPLE              1
+
+262         974 MAP_ADD                  1
+
+281         976 LOAD_CONST              76 ('P')
+            978 PUSH_NULL
+            980 LOAD_NAME               32 (_T)
+            982 LOAD_CONST              33 ((0, 0))
+            984 LOAD_CONST              34 ((0, 6))
+            986 BUILD_LIST               2
+            988 CALL                     1
+            996 PUSH_NULL
+            998 LOAD_NAME               32 (_T)
+           1000 BUILD_LIST               0
+           1002 LOAD_CONST              77 (((0, 0), (2.8, 0), (4.0, 1.3), (2.8, 3.2), (0, 3.2)))
+           1004 LIST_EXTEND              1
+           1006 CALL                     1
+           1014 BUILD_TUPLE              2
+
+262        1016 MAP_ADD                  1
+
+282        1018 LOAD_CONST              78 ('Q')
+           1020 PUSH_NULL
+           1022 LOAD_NAME               32 (_T)
+           1024 BUILD_LIST               0
+           1026 LOAD_CONST              74 (((2, 0), (0.85, 0.23), (0.3, 1.4), (0.3, 4.6), (0.85, 5.77), (2, 6), (3.15, 5.77), (3.7, 4.6), (3.7, 1.4), (3.15, 0.23)))
+           1028 LIST_EXTEND              1
+
+283        1030 LOAD_CONST              11 (True)
+
+282        1032 KW_NAMES                75 (('fechado',))
+           1034 CALL                     2
+
+284        1042 PUSH_NULL
+           1044 LOAD_NAME               32 (_T)
+           1046 LOAD_CONST              79 ((2.4, 4.2))
+           1048 LOAD_CONST              80 ((4.2, 6.3))
+           1050 BUILD_LIST               2
+           1052 CALL                     1
+
+282        1060 BUILD_TUPLE              2
+
+262        1062 MAP_ADD                  1
+           1064 BUILD_MAP                0
+
+285        1066 LOAD_CONST              81 ('R')
+           1068 PUSH_NULL
+           1070 LOAD_NAME               32 (_T)
+           1072 LOAD_CONST              33 ((0, 0))
+           1074 LOAD_CONST              34 ((0, 6))
+           1076 BUILD_LIST               2
+           1078 CALL                     1
+           1086 PUSH_NULL
+           1088 LOAD_NAME               32 (_T)
+           1090 BUILD_LIST               0
+           1092 LOAD_CONST              77 (((0, 0), (2.8, 0), (4.0, 1.3), (2.8, 3.2), (0, 3.2)))
+           1094 LIST_EXTEND              1
+           1096 CALL                     1
+
+286        1104 PUSH_NULL
+           1106 LOAD_NAME               32 (_T)
+           1108 LOAD_CONST              82 ((1.6, 3.2))
+           1110 LOAD_CONST              66 ((4.0, 6))
+           1112 BUILD_LIST               2
+           1114 CALL                     1
+
+285        1122 BUILD_TUPLE              3
+
+262        1124 MAP_ADD                  1
+
+287        1126 LOAD_CONST              83 ('S')
+           1128 PUSH_NULL
+           1130 LOAD_NAME               32 (_T)
+           1132 BUILD_LIST               0
+           1134 LOAD_CONST              84 (((4, 1.1), (3, 0), (1, 0), (0, 1.1), (1, 2.7), (3, 3.3), (4, 4.6), (3, 6), (1, 6), (0, 4.9)))
+           1136 LIST_EXTEND              1
+           1138 CALL                     1
+           1146 BUILD_TUPLE              1
+
+262        1148 MAP_ADD                  1
+
+288        1150 LOAD_CONST              85 ('T')
+           1152 PUSH_NULL
+           1154 LOAD_NAME               32 (_T)
+           1156 LOAD_CONST              33 ((0, 0))
+           1158 LOAD_CONST              50 ((4, 0))
+           1160 BUILD_LIST               2
+           1162 CALL                     1
+           1170 PUSH_NULL
+           1172 LOAD_NAME               32 (_T)
+           1174 LOAD_CONST              56 ((2, 0))
+           1176 LOAD_CONST              57 ((2, 6))
+           1178 BUILD_LIST               2
+           1180 CALL                     1
+           1188 BUILD_TUPLE              2
+
+262        1190 MAP_ADD                  1
+
+289        1192 LOAD_CONST              86 ('U')
+           1194 PUSH_NULL
+           1196 LOAD_NAME               32 (_T)
+           1198 BUILD_LIST               0
+           1200 LOAD_CONST              87 (((0, 0), (0, 4.5), (1.1, 6), (2.9, 6), (4, 4.5), (4, 0)))
+           1202 LIST_EXTEND              1
+           1204 CALL                     1
+           1212 BUILD_TUPLE              1
+
+262        1214 MAP_ADD                  1
+
+290        1216 LOAD_CONST              88 ('V')
+           1218 PUSH_NULL
+           1220 LOAD_NAME               32 (_T)
+           1222 BUILD_LIST               0
+           1224 LOAD_CONST              89 (((0, 0), (2, 6), (4, 0)))
+           1226 LIST_EXTEND              1
+           1228 CALL                     1
+           1236 BUILD_TUPLE              1
+
+262        1238 MAP_ADD                  1
+
+291        1240 LOAD_CONST              90 ('W')
+           1242 PUSH_NULL
+           1244 LOAD_NAME               32 (_T)
+           1246 BUILD_LIST               0
+           1248 LOAD_CONST              91 (((0, 0), (0.8, 6), (2, 2.6), (3.2, 6), (4, 0)))
+           1250 LIST_EXTEND              1
+           1252 CALL                     1
+           1260 BUILD_TUPLE              1
+
+262        1262 MAP_ADD                  1
+
+292        1264 LOAD_CONST              92 ('X')
+           1266 PUSH_NULL
+           1268 LOAD_NAME               32 (_T)
+           1270 LOAD_CONST              33 ((0, 0))
+           1272 LOAD_CONST              51 ((4, 6))
+           1274 BUILD_LIST               2
+           1276 CALL                     1
+           1284 PUSH_NULL
+           1286 LOAD_NAME               32 (_T)
+           1288 LOAD_CONST              50 ((4, 0))
+           1290 LOAD_CONST              34 ((0, 6))
+           1292 BUILD_LIST               2
+           1294 CALL                     1
+           1302 BUILD_TUPLE              2
+
+262        1304 MAP_ADD                  1
+
+293        1306 LOAD_CONST              93 ('Y')
+           1308 PUSH_NULL
+           1310 LOAD_NAME               32 (_T)
+           1312 BUILD_LIST               0
+           1314 LOAD_CONST              94 (((0, 0), (2, 3.0), (4, 0)))
+           1316 LIST_EXTEND              1
+           1318 CALL                     1
+           1326 PUSH_NULL
+           1328 LOAD_NAME               32 (_T)
+           1330 LOAD_CONST              95 ((2, 3.0))
+           1332 LOAD_CONST              57 ((2, 6))
+           1334 BUILD_LIST               2
+           1336 CALL                     1
+           1344 BUILD_TUPLE              2
+
+262        1346 MAP_ADD                  1
+
+294        1348 LOAD_CONST              96 ('Z')
+           1350 PUSH_NULL
+           1352 LOAD_NAME               32 (_T)
+           1354 BUILD_LIST               0
+           1356 LOAD_CONST              97 (((0, 0), (4, 0), (0, 6), (4, 6)))
+           1358 LIST_EXTEND              1
+           1360 CALL                     1
+           1368 BUILD_TUPLE              1
+
+262        1370 MAP_ADD                  1
+
+295        1372 LOAD_CONST              98 ('0')
+           1374 PUSH_NULL
+           1376 LOAD_NAME               32 (_T)
+           1378 BUILD_LIST               0
+           1380 LOAD_CONST              99 (((2, 0), (1.15, 0.22), (0.7, 1.4), (0.7, 4.6), (1.15, 5.78), (2, 6), (2.85, 5.78), (3.3, 4.6), (3.3, 1.4), (2.85, 0.22)))
+           1382 LIST_EXTEND              1
+
+296        1384 LOAD_CONST              11 (True)
+
+295        1386 KW_NAMES                75 (('fechado',))
+           1388 CALL                     2
+
+297        1396 PUSH_NULL
+           1398 LOAD_NAME               32 (_T)
+           1400 LOAD_CONST             100 ((1.1, 4.8))
+           1402 LOAD_CONST             101 ((2.9, 1.2))
+           1404 BUILD_LIST               2
+           1406 CALL                     1
+
+295        1414 BUILD_TUPLE              2
+
+262        1416 MAP_ADD                  1
+
+298        1418 LOAD_CONST             102 ('1')
+           1420 PUSH_NULL
+           1422 LOAD_NAME               32 (_T)
+           1424 BUILD_LIST               0
+           1426 LOAD_CONST             103 (((0.7, 1.2), (2.0, 0), (2.0, 6)))
+           1428 LIST_EXTEND              1
+           1430 CALL                     1
+           1438 BUILD_TUPLE              1
+
+262        1440 MAP_ADD                  1
+
+299        1442 LOAD_CONST             104 ('2')
+           1444 PUSH_NULL
+           1446 LOAD_NAME               32 (_T)
+           1448 BUILD_LIST               0
+           1450 LOAD_CONST             105 (((0, 1.2), (1, 0), (3, 0), (4, 1.2), (4, 2.2), (0, 6), (4, 6)))
+           1452 LIST_EXTEND              1
+           1454 CALL                     1
+           1462 BUILD_TUPLE              1
+
+262        1464 MAP_ADD                  1
+
+300        1466 LOAD_CONST             106 ('3')
+           1468 PUSH_NULL
+           1470 LOAD_NAME               32 (_T)
+           1472 BUILD_LIST               0
+           1474 LOAD_CONST             107 (((0, 0), (3, 0), (4, 1.0), (2.6, 2.7), (4, 4.2), (3, 6), (0.4, 6)))
+           1476 LIST_EXTEND              1
+           1478 CALL                     1
+           1486 BUILD_TUPLE              1
+
+262        1488 MAP_ADD                  1
+
+301        1490 LOAD_CONST             108 ('4')
+           1492 PUSH_NULL
+           1494 LOAD_NAME               32 (_T)
+           1496 BUILD_LIST               0
+           1498 LOAD_CONST             109 (((3.1, 6), (3.1, 0), (0, 4.1), (4, 4.1)))
+           1500 LIST_EXTEND              1
+           1502 CALL                     1
+           1510 BUILD_TUPLE              1
+
+262        1512 MAP_ADD                  1
+
+302        1514 LOAD_CONST             110 ('5')
+           1516 PUSH_NULL
+           1518 LOAD_NAME               32 (_T)
+           1520 BUILD_LIST               0
+           1522 LOAD_CONST             111 (((4, 0), (0.6, 0), (0.4, 2.6), (3, 2.6), (4, 3.9), (3, 6), (0.4, 6)))
+           1524 LIST_EXTEND              1
+           1526 CALL                     1
+           1534 BUILD_TUPLE              1
+
+262        1536 MAP_ADD                  1
+
+303        1538 LOAD_CONST             112 ('6')
+           1540 PUSH_NULL
+           1542 LOAD_NAME               32 (_T)
+           1544 BUILD_LIST               0
+           1546 LOAD_CONST             113 (((4, 0.6), (3, 0), (1, 0), (0, 1.5), (0, 4.6), (1, 6), (3, 6), (4, 4.6), (4, 3.6), (3, 2.7), (0.6, 2.7)))
+           1548 LIST_EXTEND              1
+           1550 CALL                     1
+           1558 BUILD_TUPLE              1
+
+262        1560 MAP_ADD                  1
+
+305        1562 LOAD_CONST             114 ('7')
+           1564 PUSH_NULL
+           1566 LOAD_NAME               32 (_T)
+           1568 BUILD_LIST               0
+           1570 LOAD_CONST             115 (((0, 0), (4, 0), (1.5, 6)))
+           1572 LIST_EXTEND              1
+           1574 CALL                     1
+           1582 BUILD_TUPLE              1
+
+262        1584 MAP_ADD                  1
+           1586 DICT_UPDATE              1
+
+306        1588 PUSH_NULL
+           1590 LOAD_NAME               32 (_T)
+           1592 BUILD_LIST               0
+           1594 LOAD_CONST             116 (((2, 0), (1.0, 0.74), (0.85, 1.6), (1.0, 2.46), (2, 3.2), (3.0, 2.46), (3.15, 1.6), (3.0, 0.74)))
+           1596 LIST_EXTEND              1
+
+307        1598 LOAD_CONST              11 (True)
+
+306        1600 KW_NAMES                75 (('fechado',))
+           1602 CALL                     2
+
+308        1610 PUSH_NULL
+           1612 LOAD_NAME               32 (_T)
+           1614 BUILD_LIST               0
+           1616 LOAD_CONST             117 (((2, 3.1), (0.9, 3.65), (0.6, 4.55), (0.9, 5.45), (2, 6.0), (3.1, 5.45), (3.4, 4.55), (3.1, 3.65)))
+           1618 LIST_EXTEND              1
+
+309        1620 LOAD_CONST              11 (True)
+
+308        1622 KW_NAMES                75 (('fechado',))
+           1624 CALL                     2
+
+306        1632 BUILD_TUPLE              2
+
+310        1634 PUSH_NULL
+           1636 LOAD_NAME               32 (_T)
+           1638 BUILD_LIST               0
+           1640 LOAD_CONST             118 (((0, 5.4), (1, 6), (3, 6), (4, 4.5), (4, 3.0), (3, 2.0), (1, 2.0), (0, 3.0), (0, 4.0), (1, 5.0), (3.4, 5.0)))
+           1642 LIST_EXTEND              1
+           1644 CALL                     1
+           1652 BUILD_TUPLE              1
+
+262        1654 LOAD_CONST             119 (('8', '9'))
+           1656 BUILD_CONST_KEY_MAP      2
+           1658 DICT_UPDATE              1
+           1660 STORE_NAME              33 (GLIFOS)
+           1662 LOAD_CONST             120 ('dict[str, tuple[Traçado, ...]]')
+           1664 LOAD_NAME               34 (__annotations__)
+           1666 LOAD_CONST             121 ('GLIFOS')
+           1668 STORE_SUBSCR
+
+315        1672 LOAD_CONST             140 (('ch', 'str', 'return', 'tuple[Traçado, ...]'))
+           1674 LOAD_CONST             122 (<code object obter_glifo at 0x0000019C39576760, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 315>)
+           1676 MAKE_FUNCTION            4 (annotations)
+           1678 STORE_NAME              35 (obter_glifo)
+
+324        1680 NOP
+
+322        1682 LOAD_CONST             141 (((0.0, 0.0),))
+
+326        1684 LOAD_CONST              10 (1.0)
+
+327        1686 LOAD_CONST              21 (0.0)
+
+328        1688 LOAD_CONST             123 (128)
+
+329        1690 LOAD_CONST             124 (4)
+
+330        1692 LOAD_CONST             125 (0.08)
+
+322        1694 LOAD_CONST             126 (('fator_espessura', 'tangente_inclinacao', 'tamanho', 'supersampling', 'margem_px'))
+           1696 BUILD_CONST_KEY_MAP      5
+
+323        1698 NOP
+
+322        1700 NOP
+
+324        1702 NOP
+
+322        1704 NOP
+
+326        1706 NOP
+
+322        1708 NOP
+
+327        1710 NOP
+
+322        1712 NOP
+
+328        1714 NOP
+
+322        1716 NOP
+
+329        1718 NOP
+
+322        1720 NOP
+
+330        1722 NOP
+
+322        1724 NOP
+
+331        1726 NOP
+
+322        1728 LOAD_CONST             142 (('ch', 'str', 'delta', 'Ponto', 'fator_espessura', 'float', 'tangente_inclinacao', 'float', 'tamanho', 'int', 'supersampling', 'int', 'margem_px', 'float', 'return', 'Renderização'))
+           1730 LOAD_CONST             127 (<code object rasterizar_glifo at 0x0000019C39576890, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 322>)
+           1732 MAKE_FUNCTION            7 (defaults, kwdefaults, annotations)
+           1734 STORE_NAME              36 (rasterizar_glifo)
+
+367        1736 NOP
+
+368        1738 NOP
+
+367        1740 NOP
+
+369        1742 NOP
+
+367        1744 NOP
+
+371        1746 NOP
+
+367        1748 NOP
+
+372        1750 NOP
+
+367        1752 NOP
+
+373        1754 NOP
+
+367        1756 NOP
+
+374        1758 NOP
+
+367        1760 LOAD_CONST             143 (('segs', 'Sequence[SegmentoCubico]', 'traços_originais', 'Sequence[Traçado]', 'tamanho', 'int', 'supersampling', 'int', 'margem_px', 'float', 'return', 'Renderização'))
+           1762 LOAD_CONST             128 (<code object _rasterizar_segmentos at 0x0000019C39444380, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 367>)
+           1764 MAKE_FUNCTION            4 (annotations)
+           1766 STORE_NAME              37 (_rasterizar_segmentos)
+
+415        1768 NOP
+
+416        1770 NOP
+
+415        1772 NOP
+
+416        1774 NOP
+
+415        1776 LOAD_CONST             144 (('segs', 'Sequence[SegmentoCubico]', 'traços', 'Sequence[Traçado]', 'return', 'list[tuple[Traçado, list[SegmentoCubico]]]'))
+           1778 LOAD_CONST             129 (<code object _agrupar_por_traço at 0x0000019C39591D30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\bezier.py", line 415>)
+           1780 MAKE_FUNCTION            4 (annotations)
+           1782 STORE_NAME              38 (_agrupar_por_traço)
+           1784 RETURN_CONST             5 (None)

@@ -1,0 +1,397 @@
+{
+  "gerado_utc": "2026-10-12",
+  "escopo": "verificacao numerica dos documentos de dissipação de informação",
+  "limite_epistemico": "confirmar um numero impresso nao prova o teorema; refutar um numero impresso mostra erro no documento",
+  "total": 43,
+  "confirmados": 40,
+  "refutados": 3,
+  "verificacoes": [
+    {
+      "id": "T2.1",
+      "documento": "Teoria.md",
+      "local": "Teorema 2.1 (0 < D_E <= 1)",
+      "escrito": "0 < D_E(L) <= 1 para todo L >= 1",
+      "calculado": "max D_E em L=1..10000 = 1.000000",
+      "veredito": "CONFIRMADO",
+      "detalhe": "faixa finita; a demonstracao no documento usa 2L <= 2^L"
+    },
+    {
+      "id": "T2.2",
+      "documento": "Teoria.md",
+      "local": "Teorema 2.2 (lim D_E = 0)",
+      "escrito": "lim D_E = 0",
+      "calculado": "D_E(10^6) = 2.093e-05",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.1",
+      "documento": "Teoria.md",
+      "local": "Teorema 3.1 (0 < A <= 1)",
+      "escrito": "0 < A(L) <= 1",
+      "calculado": "verificado em espaco log para L=1..10000",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.2",
+      "documento": "Teoria.md",
+      "local": "Teorema 3.2 (lim A = 0)",
+      "escrito": "lim A = 0",
+      "calculado": "log2 A(10^4) = -9985.7 bits (A ~ 2^-9987)",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T4.1",
+      "documento": "Teoria.md",
+      "local": "Teorema 4.1 (S_H > 0 para L>=3)",
+      "escrito": "S_H(L) > 0",
+      "calculado": "verificado L=3..10000",
+      "veredito": "CONFIRMADO",
+      "detalhe": "nota: S_H(2) = 0.000000 (igual a 0; o texto restringe a L>=3)"
+    },
+    {
+      "id": "T4.2",
+      "documento": "Teoria.md",
+      "local": "Teorema 4.2 (lim S_H/L = 1)",
+      "escrito": "lim S_H/L = 1",
+      "calculado": "S_H(10^6)/10^6 = 0.999979",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "P5.1",
+      "documento": "Teoria.md",
+      "local": "Proposicao 5.1 (derivada 1a)",
+      "escrito": "1 - 1/(L ln2)",
+      "calculado": "d1 numerica = 0.963933, formula = 0.963933",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "P5.2",
+      "documento": "Teoria.md",
+      "local": "Proposicao 5.2 (derivada 2a)",
+      "escrito": "1/(L^2 ln2)",
+      "calculado": "d2 numerica = 0.000902, formula = 0.000902",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-A(L=1)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 1.0,
+      "calculado": 1.0,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=1)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 100.0,
+      "calculado": "100%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 100%"
+    },
+    {
+      "id": "T3.3-A(L=2)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 1.0,
+      "calculado": 1.0,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=2)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 100.0,
+      "calculado": "100%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 100%"
+    },
+    {
+      "id": "T3.3-A(L=3)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.75,
+      "calculado": 0.75,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=3)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 75.0,
+      "calculado": "75%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 75%"
+    },
+    {
+      "id": "T3.3-A(L=4)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.5,
+      "calculado": 0.5,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=4)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 50.0,
+      "calculado": "50%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 50%"
+    },
+    {
+      "id": "T3.3-A(L=5)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.3125,
+      "calculado": 0.3125,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=5)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 31.25,
+      "calculado": "31.25%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 31.25%"
+    },
+    {
+      "id": "T3.3-A(L=10)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.0195,
+      "calculado": 0.01953125,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=10)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 1.95,
+      "calculado": "1.95312%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 1.95312%"
+    },
+    {
+      "id": "T3.3-A(L=20)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.0,
+      "calculado": 3.815e-05,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=20)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 0.004,
+      "calculado": "0.0038147%",
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(L)*100 = 0.0038147%"
+    },
+    {
+      "id": "T3.3-A(L=50)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna A(L)",
+      "escrito": 0.0,
+      "calculado": 0.0,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T3.3-%(L=50)",
+      "documento": "Teoria.md",
+      "local": "Tabela 3.3 coluna Porcentagem",
+      "escrito": 1e-13,
+      "calculado": "8.88178e-12%",
+      "veredito": "REFUTADO",
+      "detalhe": "A(L)*100 = 8.88178e-12%"
+    },
+    {
+      "id": "T6.2-H(0.5)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 9,
+      "calculado": 9,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.5"
+    },
+    {
+      "id": "T6.2-H(0.3)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 17,
+      "calculado": 17,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.3"
+    },
+    {
+      "id": "T6.2-H(0.2)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 30,
+      "calculado": 30,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.2"
+    },
+    {
+      "id": "T6.2-H(0.1)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 72,
+      "calculado": 72,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.1"
+    },
+    {
+      "id": "T6.2-H(0.05)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 168,
+      "calculado": 168,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.05"
+    },
+    {
+      "id": "T6.2-H(0.01)",
+      "documento": "Teoria.md",
+      "local": "Tabela 6.2 (Horizonte Estrutural)",
+      "escrito": 1112,
+      "calculado": 1112,
+      "veredito": "CONFIRMADO",
+      "detalhe": "min L com D_E(L) < 0.01"
+    },
+    {
+      "id": "TXT-H(0.1)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "secao \"Horizonte Estrutural\"",
+      "escrito": "H(0.1) = 72",
+      "calculado": 72,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "TXT-SH(10)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Entropia Inacessivel",
+      "escrito": "10 - 4.32 = 5.68 bits",
+      "calculado": 5.68,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "TS-D_E(L=1)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 1.0,
+      "calculado": 1.0,
+      "veredito": "CONFIRMADO",
+      "detalhe": "D_E(1) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=2)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 1.0,
+      "calculado": 1.0,
+      "veredito": "CONFIRMADO",
+      "detalhe": "D_E(2) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=3)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 0.86,
+      "calculado": 0.8617,
+      "veredito": "CONFIRMADO",
+      "detalhe": "D_E(3) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=5)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 0.66,
+      "calculado": 0.6644,
+      "veredito": "CONFIRMADO",
+      "detalhe": "D_E(5) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=10)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 0.43,
+      "calculado": 0.4322,
+      "veredito": "CONFIRMADO",
+      "detalhe": "D_E(10) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=20)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 0.07,
+      "calculado": 0.2661,
+      "veredito": "REFUTADO",
+      "detalhe": "D_E(20) = log2(2L)/L"
+    },
+    {
+      "id": "TS-D_E(L=50)",
+      "documento": "Teoria_Simplificada.md",
+      "local": "Tabela de Valores coluna D_E",
+      "escrito": 0.01,
+      "calculado": 0.1329,
+      "veredito": "REFUTADO",
+      "detalhe": "D_E(50) = log2(2L)/L"
+    },
+    {
+      "id": "TS-20-luzes",
+      "documento": "Teoria_Simplificada.md",
+      "local": "\"enxerga 0,004% dos estados\"",
+      "escrito": 0.004,
+      "calculado": 0.0038,
+      "veredito": "CONFIRMADO",
+      "detalhe": "A(20) = 40/2^20"
+    },
+    {
+      "id": "TP-A(10)",
+      "documento": "Teoria propria.md",
+      "local": "A(10) = 20/1024 = 0.0195",
+      "escrito": 0.0195,
+      "calculado": 0.0195,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "TP-A(20)",
+      "documento": "Teoria propria.md",
+      "local": "A(20) = 40/1048576 = 0.0038%",
+      "escrito": 0.0038,
+      "calculado": 0.0038,
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    },
+    {
+      "id": "T7.1",
+      "documento": "Teoria.md",
+      "local": "Teorema 7.1 (controlador polinomial)",
+      "escrito": "razao -> 0",
+      "calculado": "L=10:0.9966, L=100:0.19932, L=1000:0.029897",
+      "veredito": "CONFIRMADO",
+      "detalhe": ""
+    }
+  ]
+}

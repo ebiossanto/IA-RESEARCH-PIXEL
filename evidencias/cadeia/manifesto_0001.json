@@ -1,0 +1,529 @@
+{
+  "ambiente": {
+    "hostname": "DESKTOP-SNCVTFN",
+    "plataforma": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10"
+  },
+  "arquivos": [
+    {
+      "bytes": 1722,
+      "path": ".github/workflows/ric-tests.yml",
+      "sha256": "c47283769f2d7d8b9fe741eedb031bbf093951a590874a2cc6a127df686e9f06"
+    },
+    {
+      "bytes": 917,
+      "path": ".gitignore",
+      "sha256": "020855133af0b6af4122ef0ecea68044e31fd1511924ae5b066d9f66031155d2"
+    },
+    {
+      "bytes": 27901,
+      "path": "01_INICIO_Origem/Idéia   Criptografia por Deformação Topológica Dinâmica 2.md",
+      "sha256": "62b6adda9c307c9ec5230cd3d323b376c236646419e691dc3467b3d1dccef093"
+    },
+    {
+      "bytes": 38341,
+      "path": "01_INICIO_Origem/Idéia   Criptografia por Deformação Topológica Dinâmica.md",
+      "sha256": "afc763b8ae8e4af6887ae108a1b6902b357cd3ab8615931580ec768caf96d70a"
+    },
+    {
+      "bytes": 18088,
+      "path": "01_INICIO_Origem/cifre estudar projeto.md",
+      "sha256": "ff46731e4c0d5777643e7c23e052fba9ec1c8861199b588bd57eea0fb883e556"
+    },
+    {
+      "bytes": 7138,
+      "path": "01_INICIO_Origem/projeto_cifra_topologica.md",
+      "sha256": "d1b50e2b1e0380c7a570c5c4eb9058bf70f1b5779e695909799837e108941479"
+    },
+    {
+      "bytes": 11319,
+      "path": "02_DESENVOLVIMENTO/A_DH-KEM/DeltaH_KEM_adendo_desenvolvimento_v0.3.md",
+      "sha256": "fef0856536dcf2d6c03437d1e56c41b028d5bd5d775e0ad4a35f53e600269093"
+    },
+    {
+      "bytes": 29093,
+      "path": "02_DESENVOLVIMENTO/A_DH-KEM/DeltaH_KEM_arquivo_de_continuidade_e_desenvolvimento.md",
+      "sha256": "75c8ce16f95247a7c08f85b9b60bae238a9142559bca634f9283d436301119d8"
+    },
+    {
+      "bytes": 44034,
+      "path": "02_DESENVOLVIMENTO/A_DH-KEM/DeltaH_KEM_continuacao_tecnica_v0.2.md",
+      "sha256": "f25bdc6f0e383a602cc5606b52496380dc439ea29b0652ee2d996acd7d1d54a4"
+    },
+    {
+      "bytes": 37,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+    },
+    {
+      "bytes": 191,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+    },
+    {
+      "bytes": 302,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+    },
+    {
+      "bytes": 1528,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/.pytest_cache/v/cache/nodeids",
+      "sha256": "cb601b0a665a2af7c7a8550f78c346a6f36bd6995b81b4b71efc14db2ad4662f"
+    },
+    {
+      "bytes": 89990,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/Cifra Alçapao pixel.md",
+      "sha256": "d1f1337656c27bc5ac78399322dd61dad83cfc3007f19ad5ce6d2020ee5e39d4"
+    },
+    {
+      "bytes": 28713,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/Espaço dos glifos pixel.md",
+      "sha256": "3aab0abcf8bd59ebc9320d33c36fab42c3825f8d3b99b1d8e66cebc02a1f2778"
+    },
+    {
+      "bytes": 11652,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/Recuperação Reversa.md",
+      "sha256": "68bd3303b1d969de4e21d2640a0866793f45ae80191d3a808a588e15d0c6b799"
+    },
+    {
+      "bytes": 6168,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/Trabalhos Relacionados e Originalidade.md",
+      "sha256": "386d0ed6f844d79e116e148a011af2af5035df19f201378f6828a11a3c39a07b"
+    },
+    {
+      "bytes": 38318,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/cifra_esteganografica_topologica_glifos.md",
+      "sha256": "41e6ddb02078d2612d55c1999c99647535372b817fce0eb2df0d7f3a6e0e8f41"
+    },
+    {
+      "bytes": 1355,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/prototipo_centroides_bezier.py",
+      "sha256": "0871a5260f95e6ce1a84c0ff084d7a40565c004772180ff06d60a2991c5d6f9d"
+    },
+    {
+      "bytes": 1029,
+      "path": "02_DESENVOLVIMENTO/B_Glifos/test_recuperado_pytest.py",
+      "sha256": "3a878626bd9e7056e148020d1bc1fdb5287c28d7d3d064a5a94b17478c11f914"
+    },
+    {
+      "bytes": 15183,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/Ideia_ RIC, Código de Incidência Relacional.md",
+      "sha256": "d0b69bab111cad4f82ad705fa41b549e2cad4c31fa618dc18e3f54452ec755ec"
+    },
+    {
+      "bytes": 11894,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/RIC_Documento_Desenvolvimento.md",
+      "sha256": "5296f9fead33af7ae17e79fb0a28bb3415407b01a91ea7f814101c3d2f3ad85b"
+    },
+    {
+      "bytes": 39,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/__init__.py",
+      "sha256": "195bf5556d7e865faab27583545af327a466083113e356b2bae5f76a37931b6a"
+    },
+    {
+      "bytes": 10718,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/achievable_encoding.py",
+      "sha256": "a3e82ed9dd3d080902b773479cd3f69bc5584e77eb042afdb36c615c836af4a5"
+    },
+    {
+      "bytes": 6903,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/alphabet.py",
+      "sha256": "2fee12028762be880090c2f376decd4306f45c7ea915ea0869b8893675ac36f3"
+    },
+    {
+      "bytes": 7113,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/channel.py",
+      "sha256": "e079df43a7cd9d194bc9364ee0ed44c50e330a373474e3cb953826aa0bcdd232"
+    },
+    {
+      "bytes": 5166,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/characterization.py",
+      "sha256": "5715531b86b6c6901ec98e01225aeebbfc0bb9dc811081a23efb7cc487b0c82b"
+    },
+    {
+      "bytes": 7387,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/encoding_v3.py",
+      "sha256": "5bc74c33c62c609eaf3ed6058a21dfa95d9813275e7b816c159ebe92fec527b3"
+    },
+    {
+      "bytes": 8409,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/equivariance.py",
+      "sha256": "51060232e735efa1a05a10dfec5b4dd873f891769719d96a3e8299f6d07c8e0b"
+    },
+    {
+      "bytes": 9875,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/equivariant_test.py",
+      "sha256": "14fd3e680020a2d9b54e8693e7466fb955087195df7ebb38ff476d8b79e6fc9f"
+    },
+    {
+      "bytes": 6335,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/features_v3.py",
+      "sha256": "f7c07a288fcbb727551dda7815844c47e3f35a3d33e4d4ad7f2a8b650597c7e7"
+    },
+    {
+      "bytes": 3586,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/graphs.py",
+      "sha256": "70cdbdec154f8d2956a8bb478e7f7d3325d3274b57c6c76e2eedf463e448c200"
+    },
+    {
+      "bytes": 21863,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/image_test.py",
+      "sha256": "f25452511e250956a6d59e014af3ddf1a384da3d0b59f443ed34a83e681eee24"
+    },
+    {
+      "bytes": 20392,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/invariant_features.py",
+      "sha256": "4f07eafbe21df417d5ea37cdadd31ae418f6e78eef36447eac8515be35d21072"
+    },
+    {
+      "bytes": 10044,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/main.py",
+      "sha256": "50460542c33dce2e53df7fbc00ddb2551c8b9bf3cf4ca38e1be6281343484072"
+    },
+    {
+      "bytes": 341,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/requirements.txt",
+      "sha256": "4978f5bd9ab430a2b8192fe316a448508afe16f3360af5a02bd063fef0ad1f4f"
+    },
+    {
+      "bytes": 5064,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/run_image_test.py",
+      "sha256": "f873004d5454f64ab16749ca8a34666a5068a687f07ddc2e7cba69fb8675a8ed"
+    },
+    {
+      "bytes": 13638,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/run_tests.py",
+      "sha256": "e426529aa12d8998822258db0d1eaf1df318a2695d0ed1e88b3fb4be2c3519e0"
+    },
+    {
+      "bytes": 5638,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/stability_test.py",
+      "sha256": "1652b76125d00c28406e1162a0df775329831a3feb89f90e317f0930db3526d4"
+    },
+    {
+      "bytes": 12598,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/symbol_encoding.py",
+      "sha256": "6fccab5781b6a564cb47da1af69e54e1b8051adb32ade0ae1667c025e17f5e50"
+    },
+    {
+      "bytes": 8004,
+      "path": "02_DESENVOLVIMENTO/C_Alcapao_RIC/ric/topology.py",
+      "sha256": "ba78b5768000f815ed5c5272e63df51187e202d362e49a34eca4b573792676af"
+    },
+    {
+      "bytes": 142087,
+      "path": "02_DESENVOLVIMENTO/_brutos/Cifra.md",
+      "sha256": "65a16f5bcec503ce527f74f6efb2ab26cd389104e916a1b61a431108870a696d"
+    },
+    {
+      "bytes": 45482,
+      "path": "02_DESENVOLVIMENTO/_brutos/Topologia e mensagem.md",
+      "sha256": "55cc07431323d456a76331b5e5f1dbd3809dcdbdad6063bfd6286b872670bf7d"
+    },
+    {
+      "bytes": 2697397,
+      "path": "02_DESENVOLVIMENTO/_brutos/cifra-al-ap-o-e-topologia-pixel.json",
+      "sha256": "e202e216e77a91fceec3fe2bd3c8b97964ad04222d1014f3d950d6c1299d84d2"
+    },
+    {
+      "bytes": 12826,
+      "path": "03_PROVAS_e_RESULTADOS/RIC_Relatorio_Codificacao_e_Continuidade.md",
+      "sha256": "d2de065f3fa9370deb96113a3a37703b65ee15fd4f6e0c184f17e4311d16c035"
+    },
+    {
+      "bytes": 10371,
+      "path": "03_PROVAS_e_RESULTADOS/RIC_Resultados_Regenerados.md",
+      "sha256": "e68f1f83eaadcdc5d0b8e00a302af89a967f36a6f0c394d7415344cc7dfe41e6"
+    },
+    {
+      "bytes": 38200,
+      "path": "03_PROVAS_e_RESULTADOS/Sintese_Rigorosa_e_Provas.md",
+      "sha256": "95741a59949005c07650b4f1b8080a9bf4e0c0b13b9ee032af481bdb7254d5af"
+    },
+    {
+      "bytes": 3243,
+      "path": "03_PROVAS_e_RESULTADOS/execucoes/codec_recuperado_2026-10-12.junit.xml",
+      "sha256": "38fd76d7de6cb64ce48f7fab2b3885f9cc57ed5b59f42aec8cd0d951924f4d49"
+    },
+    {
+      "bytes": 5504,
+      "path": "03_PROVAS_e_RESULTADOS/execucoes/codec_recuperado_2026-10-12.log",
+      "sha256": "e76c4cdfa1a99000f972ae6a40cc267be51c4767562cbf98e797faa7c6b30eab"
+    },
+    {
+      "bytes": 8903,
+      "path": "03_PROVAS_e_RESULTADOS/execucoes/codec_rigor_2026-10-12.junit.xml",
+      "sha256": "99e0d533acb967c5832ce601904b946e90153dbb4c1ca58705531a292844be5a"
+    },
+    {
+      "bytes": 3628,
+      "path": "03_PROVAS_e_RESULTADOS/execucoes/codec_rigor_2026-10-12.log",
+      "sha256": "9ecb2be1dc6aee27ed700faf54a28818384275c084b21358404c8fdf019abbf2"
+    },
+    {
+      "bytes": 39116,
+      "path": "04_PLANO_ATE_A_CONCLUSAO/CONTINUIDADE_CIFRA_ESTEGANOGRAFIA_GEOMETRICA_V1.md",
+      "sha256": "e51b81a436c84eb7d1b48725e76cda17bdc59a9fc6bd7be1e3a4585e1d2420a4"
+    },
+    {
+      "bytes": 9281,
+      "path": "04_PLANO_ATE_A_CONCLUSAO/Dicas_de_Desenvolvimento.md",
+      "sha256": "8393ce24abb0dc52e055ee57c1e504184d03d7b55e587ab8092693cde6c0f3c9"
+    },
+    {
+      "bytes": 20536,
+      "path": "04_PLANO_ATE_A_CONCLUSAO/proximos_passos_v1_FaseA_e_encoders.md",
+      "sha256": "eb12f1a17ab44d92ae6f4b7ba7ee58551c1ce1356ac44cdac1f602ba10fe831c"
+    },
+    {
+      "bytes": 24047,
+      "path": "04_PLANO_ATE_A_CONCLUSAO/proximos_passos_v3_novidade_e_patente.md",
+      "sha256": "18f86e0f0af154e928f0797d9802472586ec3443c419562d15a4aadb4828a581"
+    },
+    {
+      "bytes": 2706,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip1/MANIFEST.json",
+      "sha256": "573dab6930d4def824f7d71847f086c4d99b825cb3268e9bbb37acb1dfd1bbf7"
+    },
+    {
+      "bytes": 5551,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip1/pixel_cli.py",
+      "sha256": "8fd7d8150dad02a4a1206e88c836e75657e591f6822b003d4e9582ea3c7751f8"
+    },
+    {
+      "bytes": 301,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip1/pyproject.toml",
+      "sha256": "2027cffbdcc740f2c3e40a655521e4082e02672c01d14cffdc21924f7f1584bd"
+    },
+    {
+      "bytes": 565,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip1/ric-proof.json",
+      "sha256": "3bb0d82e1d2909582c1a4bebe45f348780dca12d3c9a362385d4ac0cef0312bb"
+    },
+    {
+      "bytes": 1183,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip1/test_pixel_cli.py",
+      "sha256": "9cbcc7bc69d2540fc6631a103293cb228e23b2e1bfe3f5d3e069cfae3d485c68"
+    },
+    {
+      "bytes": 234,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip2/.gitignore",
+      "sha256": "f35af3bcc89fd8bb8b797f43022637e2ecb37f8e4fd53b7eccf2d0cdc3a2ba05"
+    },
+    {
+      "bytes": 247,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip2/Makefile",
+      "sha256": "56ba7f84250de58298e9fb7bdd8ea42aba586ed44201fc89cb137abecc6947e0"
+    },
+    {
+      "bytes": 11692,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/LEIA-ME.md",
+      "sha256": "5a2cf61a2be704ed2e4b5c004ba01d649814e85a306210b8fb44cf83f905af15"
+    },
+    {
+      "bytes": 1213,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Arquitetura da entrega 0.1.md",
+      "sha256": "c5380127d5ec06d4c4314fd7859edcd2ee076f0403a0dee0c793f4c316e6270a"
+    },
+    {
+      "bytes": 906,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Entrega consolidada.md",
+      "sha256": "8ce71e81fab653a40eeea4f41b415ef5a5aeae45b9b1c040c8e0c079fe6afbfe"
+    },
+    {
+      "bytes": 2086,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Estado verificável do projeto.md",
+      "sha256": "3ec19b359025befed7429ba0c6313584e317cd06d347dbc81016bff8d1eaa72e"
+    },
+    {
+      "bytes": 1609,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Modelo de ameaças.md",
+      "sha256": "033b32ce04539a3e6b2348828f43ef6e734039f4e67fc9df7f913ed55d36a769"
+    },
+    {
+      "bytes": 1009,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Operação e reprodução.md",
+      "sha256": "21cb9597c1057a8844055bfaac4edf8512d089d3a46956a150661a2412033330"
+    },
+    {
+      "bytes": 1412,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Pacote de evidências e declaração de conformidade interna.md",
+      "sha256": "65ad5e7915df411d874140b7dfcbb0ec3f3e5f571cc7f17715d67661ac786b44"
+    },
+    {
+      "bytes": 822,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Política operacional.md",
+      "sha256": "eafb67823fb614881e9115ded2c7ac98f17f62661a76e5ce209d6fd8dd5be064"
+    },
+    {
+      "bytes": 776,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL — Registro de execução.md",
+      "sha256": "10f99aa8c93560e2cea37b693d269029555007c390a6bd283d490b68574c123c"
+    },
+    {
+      "bytes": 3510,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/PIXEL.md",
+      "sha256": "d8e7cad4bf93a874695de82a6e101747fd357724eb29c9b6aeb58ad9fa1286f3"
+    },
+    {
+      "bytes": 2848,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/README.md",
+      "sha256": "d5cd2fa8308f8ab5ab5ac8de1669d2d36b193a3fddc6e93c240998f55f25460d"
+    },
+    {
+      "bytes": 12912,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/SKILL.md",
+      "sha256": "e17ec2e803f576897aa1e1c1922264489d679bb0f2f444914d52ae6d530cc807"
+    },
+    {
+      "bytes": 430,
+      "path": "05_PRODUCAO_E_CERTIFICACAO/recebido_2026-10-11/zip3/unit-tests.txt",
+      "sha256": "ed18f6b7352a8ae4196feabc117dc01afa38c1aa98071f237ee1136f8a77a55a"
+    },
+    {
+      "bytes": 10848,
+      "path": "Desenvolver produto para terminal com provas e certificações (1).zip",
+      "sha256": "237d3c0b02a98a27b86c9aef48cf1276d5d4c3b77998a553f1dca32420e2d51c"
+    },
+    {
+      "bytes": 691,
+      "path": "Desenvolver produto para terminal com provas e certificações (2).zip",
+      "sha256": "1220e64a51773bb935682bdf438d12a803ca479840635e1bc34dc104039fcb29"
+    },
+    {
+      "bytes": 43777,
+      "path": "Desenvolver produto para terminal com provas e certificações.zip",
+      "sha256": "69384f15ab2863b4897018e6c2b63842d1764e0d4550ad2e4d2151b4571d061a"
+    },
+    {
+      "bytes": 11692,
+      "path": "LEIA-ME.md",
+      "sha256": "5a2cf61a2be704ed2e4b5c004ba01d649814e85a306210b8fb44cf83f905af15"
+    },
+    {
+      "bytes": 2848,
+      "path": "README.md",
+      "sha256": "d5cd2fa8308f8ab5ab5ac8de1669d2d36b193a3fddc6e93c240998f55f25460d"
+    },
+    {
+      "bytes": 6554,
+      "path": "dissipação de informação/Teoria propria.md",
+      "sha256": "86e802afa2f8f26dd3696877d12904e029517d8ca886a36d7cec63d6afa11411"
+    },
+    {
+      "bytes": 8580,
+      "path": "dissipação de informação/Teoria.md",
+      "sha256": "750ad33d1d243d546d611155300ebd6d31d46a9680a843c75695fce75c1544da"
+    },
+    {
+      "bytes": 4431,
+      "path": "dissipação de informação/Teoria_Simplificada.md",
+      "sha256": "1c66ab649c041e086753a5b6754ff5a6c5566d9c95aadae5f39b9995f135ccf3"
+    },
+    {
+      "bytes": 13527,
+      "path": "evidencias/diagnostico_rotacao_2026-10-12.json",
+      "sha256": "d40ed24fcf9c893c97bbc3b06ef4d6401d2ea1c3b5bca2b9a91a7d6d16139ed7"
+    },
+    {
+      "bytes": 38834,
+      "path": "evidencias/dis/bezier.dis.txt",
+      "sha256": "047d7d39960cc6c974801f0118f59457b655b498cc9a913c157060438e094974"
+    },
+    {
+      "bytes": 19726,
+      "path": "evidencias/dis/canal.dis.txt",
+      "sha256": "38bd2503197a5c55862bad92317521cc676f2d95e2168a90d1fbf4a918b3724e"
+    },
+    {
+      "bytes": 10514,
+      "path": "evidencias/dis/carateristicas.dis.txt",
+      "sha256": "80f825782b1723ff73beac83c7f4fbb32e298efbdc80ee818751c11aabd0ffef"
+    },
+    {
+      "bytes": 7568,
+      "path": "evidencias/dis/codebook.dis.txt",
+      "sha256": "c9a63f6d555d61c31114e86c0fd4e95da318f314350bf3e82a0299fa84c5b6ec"
+    },
+    {
+      "bytes": 17900,
+      "path": "evidencias/dis/codec.dis.txt",
+      "sha256": "8a4d7a9160fdb70ea33f765cb859892f403d0d9e1937f393aaa88786f7b51840"
+    },
+    {
+      "bytes": 9072,
+      "path": "evidencias/dis/experimentos.dis.txt",
+      "sha256": "d0e1d4d51587f92cb3d4afc5774f53090cf8b76e4a46acef7ea2a0dc91db524c"
+    },
+    {
+      "bytes": 9857,
+      "path": "evidencias/dis/gf256.dis.txt",
+      "sha256": "f7a9a31e04f009fa1b8c7fbdc32ddfff5dadd0846d07358df9290119e31f7752"
+    },
+    {
+      "bytes": 7854,
+      "path": "evidencias/dis/reedsolomon.dis.txt",
+      "sha256": "ead5cbcc273033379572d3048b68a198147106a6454477b8ba4d021ce3d4464c"
+    },
+    {
+      "bytes": 14833,
+      "path": "evidencias/dis/testes_codec_glifos.dis.txt",
+      "sha256": "a3869247840900e0b82445b698c7f0920a7809ee4b8bc1d068548f7b1e83aa11"
+    },
+    {
+      "bytes": 13089,
+      "path": "evidencias/experimentos_2026-10-12.json",
+      "sha256": "7e9263f6ec2e1f8f45e7f52b98697a773aaa7d7f3c7e78ec5f7811edc382e5f2"
+    },
+    {
+      "bytes": 8724,
+      "path": "evidencias/recuperacao_codec_check_2026-10-12.json",
+      "sha256": "7603970662bd523ab3337783f5421db14dac10cf999598b82d8b6f0f66773fef"
+    },
+    {
+      "bytes": 3432,
+      "path": "evidencias/recuperacao_codec_dis_2026-10-12.json",
+      "sha256": "430a0ae6f60f393ee9b1d43d1c4b0697ac847003e67545ad33c18a5cfe3b350c"
+    },
+    {
+      "bytes": 4259,
+      "path": "evidencias/recuperacao_codec_restore_2026-10-12.json",
+      "sha256": "e6fcff8e643806eb69ebaf507b8934104028a55f4d0ae3cd2c852733d7680eb5"
+    },
+    {
+      "bytes": 13295,
+      "path": "scripts/cadeia_custodia.py",
+      "sha256": "bf3d851c78dcac29d6a0b4c1d0e0860daa8d0f1e5994e733baf6911ed202e000"
+    },
+    {
+      "bytes": 3975,
+      "path": "scripts/diagnostica_rotacao.py",
+      "sha256": "5a316f08d7443d1150eead1d3bc18f8f05dbb5a36184c397827705fe2d16e829"
+    },
+    {
+      "bytes": 3025,
+      "path": "scripts/diagnostica_rotacao_pagina.py",
+      "sha256": "3a0cadb5848217f790fb7d018586d8b786933500a6c6911f60f2ff98354e6f2b"
+    },
+    {
+      "bytes": 9170,
+      "path": "scripts/recupera_codec_pyc.py",
+      "sha256": "6cd6f07aaae57a03be38f2805ad46c7046c937d95e34bd59cbce8165938ea53e"
+    }
+  ],
+  "assinatura": {
+    "algoritmo": "Ed25519",
+    "assinado_utc": "2026-10-12T14:12:40Z",
+    "assinatura_b64": "ePOwADDGlrmpRp8T/lh5EOLPGYH8PEeGVx9H48Ls7K49YDoERvouexT604Av6xsF3tTvwKtoykZKvuFJ2dyxAQ==",
+    "chave_publica_sha256": "aab6b2bc6901e4b8fa319e0fd07fd2bd7a4920c7959a77b85b6e34e7e20a4b95"
+  },
+  "gerado_utc": "2026-10-12T14:12:33Z",
+  "n_arquivos": 101,
+  "prev_hash": "GENESIS",
+  "raizes": [
+    "."
+  ],
+  "resumo": "b323b94a32f0d085d59412dc4a34c13a5625f0a981287cf68d4785eeaffbf030",
+  "rotulo": "estado de trabalho 2026-10-12 (teste do fluxo)",
+  "seq": 1
+}

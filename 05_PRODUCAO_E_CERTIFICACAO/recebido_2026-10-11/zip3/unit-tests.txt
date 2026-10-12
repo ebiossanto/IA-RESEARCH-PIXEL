@@ -1,0 +1,8 @@
+test_all_64_graphs_for_four_vertices (test_pixel_cli.RicProofTests.test_all_64_graphs_for_four_vertices) ... ok
+test_invalid_size_is_rejected (test_pixel_cli.RicProofTests.test_invalid_size_is_rejected) ... ok
+test_manifest_is_deterministic_and_hashed (test_pixel_cli.RicProofTests.test_manifest_is_deterministic_and_hashed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK

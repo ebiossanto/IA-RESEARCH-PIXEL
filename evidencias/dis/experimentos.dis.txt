@@ -1,0 +1,163 @@
+# dis de experimentos.cpython-312.pyc
+# sha256=0be08ce0e68090cba9dd14fbb019aaaff7fa14e328d3433c9f62e769b363a50d
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ('Experimentos do canal de voz PIXEL (Plan V1, §§40–41).\n\n* **Experimento A — Capacidade**: varia M (estados por glifo), mede\n  ``d_min`` medido no espaço Φ e o raio intra-classe ``ε``. Critério\n  falsificável do projeto: ``2ε < δ_min`` (margem de decisão positiva).\n* **Experimento B — BER por canal**: mensagem fixa + chave fixa + nonce fixo;\n  aplica cada um dos 20 canais (18 digitais + 2 **simulados** de impressão,\n  sempre com ``simulado=true``) e mede BER de símbolo ANTES do RS e a\n  decisão final DEPOIS do RS (ok/rejeição).\n* **Experimento C — D1 vs D2**: mesmo ensaio de B com o classificador\n  euclidiano (D1, pontos nominais) e Mahalanobis (D2, codebook ajustado)\n  para comparar os dois critérios de decisão (§41).\n\nTudo determinístico (sementes declaradas). Saída JSON em ``evidencias/``.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 17           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 19          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (concurrent.futures)
+             24 STORE_NAME               4 (concurrent)
+
+ 20          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              5 (hashlib)
+             32 STORE_NAME               5 (hashlib)
+
+ 21          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              6 (json)
+             40 STORE_NAME               6 (json)
+
+ 22          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              7 (os)
+             48 STORE_NAME               7 (os)
+
+ 23          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               3 (None)
+             54 IMPORT_NAME              8 (platform)
+             56 STORE_NAME               8 (platform)
+
+ 24          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               3 (None)
+             62 IMPORT_NAME              9 (sys)
+             64 STORE_NAME               9 (sys)
+
+ 25          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               3 (None)
+             70 IMPORT_NAME             10 (time)
+             72 STORE_NAME              10 (time)
+
+ 26          74 LOAD_CONST               1 (0)
+             76 LOAD_CONST               3 (None)
+             78 IMPORT_NAME             11 (zlib)
+             80 STORE_NAME              11 (zlib)
+
+ 27          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               4 (('Any',))
+             86 IMPORT_NAME             12 (typing)
+             88 IMPORT_FROM             13 (Any)
+             90 STORE_NAME              13 (Any)
+             92 POP_TOP
+
+ 29          94 LOAD_CONST               1 (0)
+             96 LOAD_CONST               3 (None)
+             98 IMPORT_NAME             14 (numpy)
+            100 STORE_NAME              15 (np)
+
+ 31         102 LOAD_NAME                9 (sys)
+            104 LOAD_ATTR               32 (path)
+            124 LOAD_ATTR               35 (NULL|self + insert)
+            144 LOAD_CONST               1 (0)
+            146 LOAD_NAME                7 (os)
+            148 LOAD_ATTR               32 (path)
+            168 LOAD_ATTR               37 (NULL|self + join)
+            188 LOAD_NAME                7 (os)
+            190 LOAD_ATTR               32 (path)
+            210 LOAD_ATTR               39 (NULL|self + dirname)
+            230 LOAD_NAME               20 (__file__)
+            232 CALL                     1
+            240 LOAD_CONST               5 ('..')
+            242 LOAD_CONST               5 ('..')
+            244 CALL                     3
+            252 CALL                     2
+            260 POP_TOP
+
+ 33         262 LOAD_CONST               1 (0)
+            264 LOAD_CONST               6 (('canal', 'codebook', 'codec'))
+            266 IMPORT_NAME             21 (codec_glifos)
+            268 IMPORT_FROM             22 (canal)
+            270 STORE_NAME              22 (canal)
+            272 IMPORT_FROM             23 (codebook)
+            274 STORE_NAME              23 (codebook)
+            276 IMPORT_FROM             24 (codec)
+            278 STORE_NAME              24 (codec)
+            280 POP_TOP
+
+ 35         282 LOAD_CONST               7 ('2026-10-12')
+            284 STORE_NAME              25 (DATA)
+
+ 36         286 PUSH_NULL
+            288 LOAD_NAME                5 (hashlib)
+            290 LOAD_ATTR               52 (sha256)
+            310 LOAD_CONST               8 (b'experimento-pixel-v1')
+            312 CALL                     1
+            320 LOAD_ATTR               55 (NULL|self + digest)
+            340 CALL                     0
+            348 STORE_NAME              28 (CHAVE)
+
+ 37         350 LOAD_CONST               9 (b'PIXEL')
+            352 STORE_NAME              29 (MSG)
+
+ 38         354 LOAD_CONST              10 (b'\n\n\n\n\n\n\n\n\n\n\n\n')
+            356 STORE_NAME              30 (NONCE)
+
+ 39         358 LOAD_CONST              11 (20261011)
+            360 STORE_NAME              31 (SEMENTE)
+
+ 42         362 LOAD_CONST              20 (('return', 'dict'))
+            364 LOAD_CONST              12 (<code object _ambiente at 0x0000019C395B5210, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 42>)
+            366 MAKE_FUNCTION            4 (annotations)
+            368 STORE_NAME              32 (_ambiente)
+
+ 56         370 LOAD_CONST              21 ((None,))
+            372 LOAD_CONST              22 (('cfg_base', 'codec.Config | None', 'return', 'dict'))
+            374 LOAD_CONST              13 (<code object experimento_A at 0x0000019C39231560, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 56>)
+            376 MAKE_FUNCTION            5 (defaults, annotations)
+            378 STORE_NAME              33 (experimento_A)
+
+104         380 LOAD_CONST              14 (<code object bezier_raster at 0x0000019C39620730, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 104>)
+            382 MAKE_FUNCTION            0
+            384 STORE_NAME              34 (bezier_raster)
+
+113         386 LOAD_CONST              15 (<code object carat_extract at 0x0000019C3962D110, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 113>)
+            388 MAKE_FUNCTION            0
+            390 STORE_NAME              35 (carat_extract)
+
+121         392 LOAD_CONST              23 (('nome', 'str', 'return', 'dict'))
+            394 LOAD_CONST              16 (<code object _ensaio_canal at 0x0000019C393B0F90, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 121>)
+            396 MAKE_FUNCTION            4 (annotations)
+            398 STORE_NAME              36 (_ensaio_canal)
+
+169         400 LOAD_CONST              21 ((None,))
+            402 LOAD_CONST              24 (('n_workers', 'int | None', 'return', 'dict'))
+            404 LOAD_CONST              17 (<code object experimentos_B_C at 0x0000019C38DF3A70, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 169>)
+            406 MAKE_FUNCTION            5 (defaults, annotations)
+            408 STORE_NAME              37 (experimentos_B_C)
+
+209         410 LOAD_CONST              25 (('return', 'None'))
+            412 LOAD_CONST              18 (<code object main at 0x0000019C3922E320, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\experimentos.py", line 209>)
+            414 MAKE_FUNCTION            4 (annotations)
+            416 STORE_NAME              38 (main)
+
+231         418 LOAD_NAME               39 (__name__)
+            420 LOAD_CONST              19 ('__main__')
+            422 COMPARE_OP              40 (==)
+            426 POP_JUMP_IF_FALSE        8 (to 444)
+
+232         428 PUSH_NULL
+            430 LOAD_NAME               38 (main)
+            432 CALL                     0
+            440 POP_TOP
+            442 RETURN_CONST             3 (None)
+
+231     >>  444 RETURN_CONST             3 (None)

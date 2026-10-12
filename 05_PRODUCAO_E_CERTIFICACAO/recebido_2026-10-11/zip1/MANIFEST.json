@@ -1,0 +1,92 @@
+{
+  "format": "PIXEL-MANIFEST-1",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "f35af3bcc89fd8bb8b797f43022637e2ecb37f8e4fd53b7eccf2d0cdc3a2ba05",
+      "bytes": 234
+    },
+    {
+      "path": "CERTIFICATION_EVIDENCE.md",
+      "sha256": "65ad5e7915df411d874140b7dfcbb0ec3f3e5f571cc7f17715d67661ac786b44",
+      "bytes": 1412
+    },
+    {
+      "path": "DELIVERY.md",
+      "sha256": "8ce71e81fab653a40eeea4f41b415ef5a5aeae45b9b1c040c8e0c079fe6afbfe",
+      "bytes": 906
+    },
+    {
+      "path": "EVIDENCE_LOG.md",
+      "sha256": "10f99aa8c93560e2cea37b693d269029555007c390a6bd283d490b68574c123c",
+      "bytes": 776
+    },
+    {
+      "path": "LEIA-ME.md",
+      "sha256": "5a2cf61a2be704ed2e4b5c004ba01d649814e85a306210b8fb44cf83f905af15",
+      "bytes": 11692
+    },
+    {
+      "path": "Makefile",
+      "sha256": "56ba7f84250de58298e9fb7bdd8ea42aba586ed44201fc89cb137abecc6947e0",
+      "bytes": 247
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256": "21cb9597c1057a8844055bfaac4edf8512d089d3a46956a150661a2412033330",
+      "bytes": 1009
+    },
+    {
+      "path": "POLICY.md",
+      "sha256": "eafb67823fb614881e9115ded2c7ac98f17f62661a76e5ce209d6fd8dd5be064",
+      "bytes": 822
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "3ec19b359025befed7429ba0c6313584e317cd06d347dbc81016bff8d1eaa72e",
+      "bytes": 2086
+    },
+    {
+      "path": "README.md",
+      "sha256": "d8e7cad4bf93a874695de82a6e101747fd357724eb29c9b6aeb58ad9fa1286f3",
+      "bytes": 3510
+    },
+    {
+      "path": "SECURITY_ARCHITECTURE.md",
+      "sha256": "c5380127d5ec06d4c4314fd7859edcd2ee076f0403a0dee0c793f4c316e6270a",
+      "bytes": 1213
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "sha256": "033b32ce04539a3e6b2348828f43ef6e734039f4e67fc9df7f913ed55d36a769",
+      "bytes": 1609
+    },
+    {
+      "path": "evidence/ric-proof.json",
+      "sha256": "3bb0d82e1d2909582c1a4bebe45f348780dca12d3c9a362385d4ac0cef0312bb",
+      "bytes": 565
+    },
+    {
+      "path": "evidence/unit-tests.txt",
+      "sha256": "ed18f6b7352a8ae4196feabc117dc01afa38c1aa98071f237ee1136f8a77a55a",
+      "bytes": 430
+    },
+    {
+      "path": "pixel_cli.py",
+      "sha256": "8fd7d8150dad02a4a1206e88c836e75657e591f6822b003d4e9582ea3c7751f8",
+      "bytes": 5551
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "2027cffbdcc740f2c3e40a655521e4082e02672c01d14cffdc21924f7f1584bd",
+      "bytes": 301
+    },
+    {
+      "path": "test_pixel_cli.py",
+      "sha256": "9cbcc7bc69d2540fc6631a103293cb228e23b2e1bfe3f5d3e069cfae3d485c68",
+      "bytes": 1183
+    }
+  ],
+  "manifest_sha256": "5abb0105b55f8c6b37bea12ff2c1a2808896cb91efbb553d68cc821d85436141"
+}

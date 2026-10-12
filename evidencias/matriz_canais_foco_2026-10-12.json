@@ -1,0 +1,253 @@
+{
+  "data": "2026-10-12",
+  "objetivo": "cobrir rotacao/ruido forte/impressao que falharam em 2026-10-12",
+  "pagina_shape": [
+    96,
+    38932
+  ],
+  "n_glifos": 512,
+  "config": {
+    "glifo": "O",
+    "M": 4,
+    "dim": 2,
+    "tipo_caracteristica": "centroide",
+    "amplitude": 0.55,
+    "tamanho_px": 64,
+    "supersampling": 4,
+    "nsimbolos_paridade": 32,
+    "k_rs": 32,
+    "semente_constelacao": 20261011,
+    "n_calibracao": 8
+  },
+  "nonce_hex": "0c0c0c0c0c0c0c0c0c0c0c0c",
+  "equivalencia_rotacao": {
+    "equivalente": true,
+    "casos": [
+      {
+        "graus": 1.0,
+        "usado_no_ensaio": true,
+        "shape_original": [
+          66,
+          66
+        ],
+        "shape_corrigida": [
+          66,
+          66
+        ],
+        "delta_max_abs": 0.00391441604090903,
+        "alinhamento_canto": null,
+        "tolerancia": 0.00784313725490196,
+        "equivale": true,
+        "tempo_original_s": 0.0,
+        "tempo_corrigida_s": 0.0,
+        "massa_original": 1266.5999,
+        "massa_corrigida": 1266.2431
+      },
+      {
+        "graus": 5.0,
+        "usado_no_ensaio": true,
+        "shape_original": [
+          70,
+          70
+        ],
+        "shape_corrigida": [
+          70,
+          70
+        ],
+        "delta_max_abs": 0.003901269478681191,
+        "alinhamento_canto": null,
+        "tolerancia": 0.00784313725490196,
+        "equivale": true,
+        "tempo_original_s": 0.0,
+        "tempo_corrigida_s": 0.0,
+        "massa_original": 1266.5997,
+        "massa_corrigida": 1266.2353
+      },
+      {
+        "graus": 10.0,
+        "usado_no_ensaio": false,
+        "shape_original": [
+          75,
+          75
+        ],
+        "shape_corrigida": [
+          76,
+          76
+        ],
+        "delta_max_abs": 0.6725917778628083,
+        "alinhamento_canto": {
+          "orig": [
+            0,
+            0
+          ],
+          "nova": [
+            0,
+            0
+          ]
+        },
+        "tolerancia": 0.00784313725490196,
+        "equivale": false,
+        "tempo_original_s": 0.0,
+        "tempo_corrigida_s": 0.0,
+        "massa_original": 1266.5795,
+        "massa_corrigida": 1266.2275
+      },
+      {
+        "graus": 15.0,
+        "usado_no_ensaio": false,
+        "shape_original": [
+          79,
+          79
+        ],
+        "shape_corrigida": [
+          80,
+          80
+        ],
+        "delta_max_abs": 0.7057754267215213,
+        "alinhamento_canto": {
+          "orig": [
+            1,
+            1
+          ],
+          "nova": [
+            0,
+            0
+          ]
+        },
+        "tolerancia": 0.00784313725490196,
+        "equivale": false,
+        "tempo_original_s": 0.0,
+        "tempo_corrigida_s": 0.0,
+        "massa_original": 1266.5974,
+        "massa_corrigida": 1266.4706
+      },
+      {
+        "graus": 30.0,
+        "usado_no_ensaio": false,
+        "shape_original": [
+          88,
+          88
+        ],
+        "shape_corrigida": [
+          88,
+          88
+        ],
+        "delta_max_abs": 0.003869180203310729,
+        "alinhamento_canto": null,
+        "tolerancia": 0.00784313725490196,
+        "equivale": true,
+        "tempo_original_s": 0.0,
+        "tempo_corrigida_s": 0.0,
+        "massa_original": 1265.9988,
+        "massa_corrigida": 1265.6235
+      }
+    ]
+  },
+  "controles_ok": true,
+  "canais": [
+    {
+      "canal": "png_sem_perda",
+      "tempo_canal_s": 0.1,
+      "shape_apos_canal": [
+        96,
+        38932
+      ],
+      "ok": true,
+      "mensagem_correta": true,
+      "diagnostico": "ok",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.4
+    },
+    {
+      "canal": "jpeg_75",
+      "tempo_canal_s": 0.2,
+      "shape_apos_canal": [
+        96,
+        38932
+      ],
+      "ok": false,
+      "mensagem_correta": false,
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.4
+    },
+    {
+      "canal": "rotacao_1grau_corrigida",
+      "tempo_canal_s": 0.9,
+      "shape_apos_canal": [
+        776,
+        38928
+      ],
+      "ok": false,
+      "mensagem_correta": false,
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.5
+    },
+    {
+      "canal": "rotacao_5graus_corrigida",
+      "erro_canal": "MemoryError: Unable to allocate 1.01 GiB for an array with shape (3490, 38794) and data type float64",
+      "tempo_canal_s": 1.6
+    },
+    {
+      "canal": "ruido_sigma0.06",
+      "tempo_canal_s": 0.1,
+      "shape_apos_canal": [
+        96,
+        38932
+      ],
+      "erro_decodificacao": "MemoryError: Unable to allocate 11.3 GiB for an array with shape (38932, 38932) and data type float64",
+      "tempo_decod_s": 1.7
+    },
+    {
+      "canal": "sal_e_pimenta_2%",
+      "tempo_canal_s": 0.1,
+      "shape_apos_canal": [
+        96,
+        38932
+      ],
+      "erro_decodificacao": "ValueError: glifo sem tinta (M00 ≈ 0): imagem vazia ou limiar errado",
+      "tempo_decod_s": 2.6
+    },
+    {
+      "canal": "impressao_laser_sim",
+      "tempo_canal_s": 13.4,
+      "shape_apos_canal": [
+        116,
+        19467
+      ],
+      "erro_decodificacao": "MemoryError: Unable to allocate 34.5 MiB for an array with shape (6011, 6011) and data type bool",
+      "tempo_decod_s": 1.7
+    },
+    {
+      "canal": "impressao_laser_sim_robusta",
+      "tempo_canal_s": 6.5,
+      "shape_apos_canal": [
+        191,
+        12977
+      ],
+      "erro_decodificacao": "MemoryError: Unable to allocate 1.25 GiB for an array with shape (12977, 12977) and data type float64",
+      "tempo_decod_s": 1.7
+    }
+  ],
+  "pulados": [
+    {
+      "canal": "rotacao_10graus / rotacao_15graus (nivel de pagina)",
+      "motivo": "a bbox exigiria 2,1 GB / 3,1 GB em float64 (defeito C-01 + layout C-02: a pagina e uma linha de 38.932 px). Nao executado de proposito; a rotacao em nivel de glifo esta em ensaio_rotacao_glifos.py",
+      "evidencia_previa": "evidencias/experimentos_2026-10-12.json -> MemoryError"
+    }
+  ],
+  "resumo": {
+    "testados": 8,
+    "mensagem_correta": 1,
+    "rejeitados_ou_erro": 7
+  },
+  "notas": [
+    "rotacao_*_corrigida: reimplementacao PIL equivalente a canal.rotacao (convenção -theta + bilinear; delta max medido em verifica_equivalencia)",
+    "impressao_laser_sim continua sendo SIMULACAO; nao substitui hardware real",
+    "jpeg_75 e ensaio, nao controle: se falhar, e achado de canal"
+  ]
+}

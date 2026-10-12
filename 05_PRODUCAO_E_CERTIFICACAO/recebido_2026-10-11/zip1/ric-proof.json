@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0",
+  "n_vertices": 4,
+  "graphs_checked": 64,
+  "permutations_checked_per_graph": 24,
+  "claims": {
+    "euler_beta1": {
+      "status": "PASS",
+      "formula": "β₁ = |E| − |V| + β₀"
+    },
+    "signature_invariant_under_relabeling": {
+      "status": "PASS"
+    }
+  },
+  "limitations": [
+    "A prova cobre apenas os grafos finitos enumerados neste experimento.",
+    "Não prova segurança criptográfica, indistinguibilidade ou robustez de imagem.",
+    "Não substitui auditoria independente nem testes do canal de imagens."
+  ]
+}

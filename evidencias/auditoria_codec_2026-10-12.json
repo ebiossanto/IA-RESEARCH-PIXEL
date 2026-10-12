@@ -1,0 +1,236 @@
+{
+  "data": "2026-10-12",
+  "escopo": "auditoria interna reproducivel do codec_glifos (bytecode recuperado)",
+  "config": {
+    "glifo": "O",
+    "M": 4,
+    "dim": 2,
+    "tipo_caracteristica": "centroide",
+    "amplitude": 0.55,
+    "tamanho_px": 96,
+    "supersampling": 4,
+    "nsimbolos_paridade": 32,
+    "k_rs": 32,
+    "semente_constelacao": 20261011,
+    "n_calibracao": 8
+  },
+  "itens": [
+    {
+      "id": "A-01",
+      "afirmacao": "decodificar(codificar(m, chave), chave) devolve m exatamente",
+      "metodo": "3 mensagens de tamanhos distintos, nonce fixo",
+      "veredito": "PASS",
+      "detalhe": {
+        "casos": [
+          {
+            "msg": "P",
+            "veredito": "PASS",
+            "det": {
+              "ok": true,
+              "diagnostico": "ok"
+            }
+          },
+          {
+            "msg": "PIXEL",
+            "veredito": "PASS",
+            "det": {
+              "ok": true,
+              "diagnostico": "ok"
+            }
+          },
+          {
+            "msg": "mensagem um pouco maior para exercitar varios blocos",
+            "veredito": "PASS",
+            "det": {
+              "ok": true,
+              "diagnostico": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "A-02",
+      "afirmacao": "mesma chave + mesma mensagem + mesmo nonce => mesmos bytes de pagina",
+      "metodo": "comparacao byte a byte de duas codificacoes",
+      "veredito": "PASS",
+      "detalhe": {
+        "nonce_1": "020202020202020202020202",
+        "nonce_2": "020202020202020202020202",
+        "nonces_iguais": true,
+        "sha_pagina_1": "62b2f58806d0dba1",
+        "sha_pagina_2": "62b2f58806d0dba1",
+        "n_glifos": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "A-03",
+      "afirmacao": "com chave errada o codec nunca entrega uma mensagem errada em silencio",
+      "metodo": "codificacao autenticada (AES-GCM) deve falhar fechada",
+      "veredito": "PASS",
+      "detalhe": {
+        "casos": [
+          {
+            "metodo": "mahalanobis",
+            "veredito": "PASS",
+            "det": {
+              "excecao": "AttributeError"
+            }
+          },
+          {
+            "metodo": "euclidiano",
+            "veredito": "PASS",
+            "det": {
+              "excecao": "AttributeError"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "A-04",
+      "afirmacao": "pagina truncada e rejeitada (falha fechada)",
+      "metodo": "corta 40% da largura (fim da linha de glifos) e tenta decodificar",
+      "veredito": "PASS",
+      "detalhe": {
+        "ok": false,
+        "diagnostico": "sobra de 3 glifos (alinhamento M-ário)"
+      }
+    },
+    {
+      "id": "A-05",
+      "afirmacao": "adulteracao de faixa de pixels nao produz mensagem falsa",
+      "metodo": "inverte uma faixa de 8 linhas e decodifica",
+      "veredito": "PASS",
+      "detalhe": {
+        "excecao": "MemoryError"
+      }
+    },
+    {
+      "id": "A-06",
+      "afirmacao": "imagem aleatoria nunca decodifica como mensagem valida",
+      "metodo": "400x400 de ruido uniforme",
+      "veredito": "PASS",
+      "detalhe": {
+        "ok": false,
+        "diagnostico": "sobra de 1 glifos (alinhamento M-ário)"
+      }
+    },
+    {
+      "id": "A-07",
+      "afirmacao": "HKDF separa dominios (enc != mac) e e deterministica",
+      "metodo": "derivar_chaves duas vezes com a mesma mestra",
+      "veredito": "PASS",
+      "detalhe": {
+        "len_enc": 32,
+        "len_mac": 32,
+        "enc_eq_mac": false,
+        "estavel": true
+      }
+    },
+    {
+      "id": "A-08",
+      "afirmacao": "nonce reutilizado nao faz duas mensagens colidirem na pagina",
+      "metodo": "codificar 'AAA' e 'BBB' com o mesmo nonce explicito",
+      "veredito": "PASS",
+      "detalhe": {
+        "nonce_fornecido": "080808080808080808080808",
+        "nonce_retornado_1": "080808080808080808080808",
+        "nonce_retornado_2": "080808080808080808080808",
+        "api_honrou_nonce_explicito": true,
+        "paginas_identicas": false
+      }
+    },
+    {
+      "id": "A-09",
+      "afirmacao": "pagina codificada nao e separavel da controle por estatistica trivial",
+      "metodo": "massa de tinta (soma de pixels) em 4 pares mensagem/controle",
+      "veredito": "REFUTADO",
+      "detalhe": {
+        "massa_media_mensagem": 441453.2529,
+        "massa_media_controle": 415143.6549,
+        "intervalos_disjuntos": true
+      }
+    },
+    {
+      "id": "A-10",
+      "afirmacao": "mensagem acima da capacidade falha explicitamente ANTES de rasterizar",
+      "metodo": "20.000 bytes com guarda de 50 rasterizacoes",
+      "veredito": "REFUTADO",
+      "detalhe": {
+        "rasterizacoes_antes_de_parar": 51,
+        "limite_do_harness": 50,
+        "excecao": "_CorteDoHarness",
+        "mensagem": "corte do harness apos 50 rasterizacoes"
+      }
+    },
+    {
+      "id": "A-11",
+      "afirmacao": "GF(256): a*inv(a)=1 e soma = XOR para todo par",
+      "metodo": "varredura exaustiva 256 (x) 256",
+      "veredito": "PASS",
+      "detalhe": {
+        "falhas": [],
+        "n_falhas": 0,
+        "tempo_s": 0.0
+      }
+    },
+    {
+      "id": "A-12",
+      "afirmacao": "Reed-Solomon corrige t=16 erros em (64,32)",
+      "metodo": "200 palavras aleatorias com t=16 erros injetados",
+      "veredito": "PASS",
+      "detalhe": {
+        "falhas": 0,
+        "amostra_falhas": [],
+        "params": {
+          "k": 32,
+          "nsimbolos_paridade": 32,
+          "n_palavra": 64,
+          "t": 16
+        },
+        "tempo_s": 0.76
+      }
+    },
+    {
+      "id": "A-13",
+      "afirmacao": "acima de t=16 erros, RS nao devolve palavra errada em silencio",
+      "metodo": "50 palavras com t+1=17 erros",
+      "veredito": "PASS",
+      "detalhe": {
+        "falsos_positivos": 0,
+        "rejeitados": 50,
+        "tentativas": 50,
+        "tempo_s": 0.51
+      }
+    }
+  ],
+  "achados": [
+    {
+      "severidade": "ALTO",
+      "id": "A-09",
+      "descricao": "uma estatica ingenua (massa de tinta) separa pagina esteganografica da pagina de controle: nao afirmar indistinguibilidade"
+    },
+    {
+      "severidade": "BAIXO",
+      "id": "A-10",
+      "descricao": "mensagens acima da capacidade NAO falham antes da rasterizacao: codificar de 20.000 bytes comecou a rasterizar glifos (custo linear no tamanho) ate o harness cortar. Risco: CPU/memoria proporcionais ao tamanho da mensagem sem checagem previa (DoS se a mensagem vier de usuario sem limite)"
+    }
+  ],
+  "resumo": {
+    "total": 13,
+    "pass": 11,
+    "fail": 0,
+    "outros": 2
+  },
+  "tempo_total_s": 586.3,
+  "limites": [
+    "executado pelo proprio mantenedor; nao e revisao independente",
+    "o pacote codec_glifos so existe como .pyc recuperado (fontes perdidos)",
+    "nao mede timing side-channel, nao faz steganalise estatistica amplica",
+    "AES-GCM/HKDF vem da biblioteca cryptography (nao implementada aqui)"
+  ]
+}

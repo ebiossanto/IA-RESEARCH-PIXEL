@@ -1,0 +1,167 @@
+# dis de gf256.cpython-312.pyc
+# sha256=c485fda77389fcaf3046f4bdfa0ad149abf8e41c763d373b4ff534b9443635b6
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ('Corpo finito GF(2^8) com o polinômio irreduzível do AES: x⁸+x⁴+x³+x+1 (0x11B).\n\nImplementação de tabela (exp/log), a mais rápida e a mais fácil de auditar\nnumericamente. Todas as operações são fechadas no corpo: o teste de sanidade\nem :func:`sanidade` verifica por enumeração **exaustiva** dos 256×256 pares\nque a multiplicação é fechada, associativa em amostras, tem unidade e tem\ninverso para todo elemento não nulo. Qualquer violação é um bug deste módulo,\nnão uma "condição de contorno".\n\nNota de campo (verificada por enumeração, ver :func:`sanidade`):\n    x é raiz de 0x11B mas **não** é primitivo: sua ordem é 51. Por isso as\n    tabelas usam o elemento primitivo **g = 3 (x+1)**, cuja ordem é 255\n    (constante :data:`GERADOR`). Usar α = 2 geraria tabelas cobrindo apenas\n    51 dos 255 elementos não nulos e quebraria Reed-Solomon de forma\n    "fantasma" (codificação parece funcionar em casos triviais e falha em\n    decodificação). Este bug já existiu aqui e foi pego por este módulo.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 19           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 21          18 BUILD_LIST               0
+             20 LOAD_CONST               3 (('EXP', 'LOG', 'GERADOR', 'mul', 'div', 'inv', 'pow_', 'add', 'sanidade'))
+             22 LIST_EXTEND              1
+             24 STORE_NAME               3 (__all__)
+
+ 23          26 LOAD_CONST               4 (283)
+             28 STORE_NAME               4 (_PRIMITIVO)
+
+ 24          30 LOAD_CONST               5 (3)
+             32 STORE_NAME               5 (GERADOR)
+
+ 27          34 LOAD_CONST              27 (('a', 'int', 'return', 'int'))
+             36 LOAD_CONST               6 (<code object _xtime at 0x0000019C396305D0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 27>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (_xtime)
+
+ 35          42 LOAD_CONST              28 (('a', 'int', 'b', 'int', 'return', 'int'))
+             44 LOAD_CONST               7 (<code object _mul_ref at 0x0000019C3963C7A0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 35>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               7 (_mul_ref)
+
+ 46          50 LOAD_CONST              29 (('return', 'tuple[list[int], list[int]]'))
+             52 LOAD_CONST               8 (<code object _construir at 0x0000019C39638330, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 46>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               8 (_construir)
+
+ 60          58 PUSH_NULL
+             60 LOAD_NAME                8 (_construir)
+             62 CALL                     0
+             70 UNPACK_SEQUENCE          2
+             74 STORE_NAME               9 (EXP)
+             76 STORE_NAME              10 (LOG)
+
+ 63          78 PUSH_NULL
+             80 LOAD_NAME               11 (len)
+             82 PUSH_NULL
+             84 LOAD_NAME               12 (set)
+             86 LOAD_NAME                9 (EXP)
+             88 LOAD_CONST               9 (None)
+             90 LOAD_CONST              10 (255)
+             92 BINARY_SLICE
+             94 CALL                     1
+            102 CALL                     1
+            110 LOAD_CONST              10 (255)
+            112 COMPARE_OP              40 (==)
+            116 POP_JUMP_IF_TRUE         7 (to 132)
+            118 LOAD_ASSERTION_ERROR
+            120 LOAD_CONST              11 ('gerador não é primitivo: tabelas incompletas')
+            122 CALL                     0
+            130 RAISE_VARARGS            1
+
+ 64     >>  132 LOAD_NAME                9 (EXP)
+            134 LOAD_CONST               1 (0)
+            136 BINARY_SUBSCR
+            140 LOAD_CONST              12 (1)
+            142 COMPARE_OP              40 (==)
+            146 POP_JUMP_IF_FALSE       16 (to 180)
+            148 LOAD_NAME               10 (LOG)
+            150 LOAD_CONST              12 (1)
+            152 BINARY_SUBSCR
+            156 LOAD_CONST               1 (0)
+            158 COMPARE_OP              40 (==)
+            162 POP_JUMP_IF_FALSE        8 (to 180)
+            164 LOAD_NAME               10 (LOG)
+            166 LOAD_NAME                5 (GERADOR)
+            168 BINARY_SUBSCR
+            172 LOAD_CONST              12 (1)
+            174 COMPARE_OP              40 (==)
+            178 POP_JUMP_IF_TRUE         2 (to 184)
+        >>  180 LOAD_ASSERTION_ERROR
+            182 RAISE_VARARGS            1
+
+ 67     >>  184 LOAD_CONST              28 (('a', 'int', 'b', 'int', 'return', 'int'))
+            186 LOAD_CONST              13 (<code object add at 0x0000019C395D1210, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 67>)
+            188 MAKE_FUNCTION            4 (annotations)
+            190 STORE_NAME              13 (add)
+
+ 72         192 LOAD_CONST              28 (('a', 'int', 'b', 'int', 'return', 'int'))
+            194 LOAD_CONST              14 (<code object mul at 0x0000019C3963C8B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 72>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              14 (mul)
+
+ 79         200 LOAD_CONST              28 (('a', 'int', 'b', 'int', 'return', 'int'))
+            202 LOAD_CONST              15 (<code object div at 0x0000019C39576500, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 79>)
+            204 MAKE_FUNCTION            4 (annotations)
+            206 STORE_NAME              15 (div)
+
+ 88         208 LOAD_CONST              27 (('a', 'int', 'return', 'int'))
+            210 LOAD_CONST              16 (<code object inv at 0x0000019C3963C9C0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 88>)
+            212 MAKE_FUNCTION            4 (annotations)
+            214 STORE_NAME              16 (inv)
+
+ 95         216 LOAD_CONST              30 (('a', 'int', 'e', 'int', 'return', 'int'))
+            218 LOAD_CONST              17 (<code object pow_ at 0x0000019C39576630, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 95>)
+            220 MAKE_FUNCTION            4 (annotations)
+            222 STORE_NAME              17 (pow_)
+
+106         224 LOAD_CONST              31 (('return', 'dict'))
+            226 LOAD_CONST              18 (<code object sanidade at 0x0000019C39444030, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 106>)
+            228 MAKE_FUNCTION            4 (annotations)
+            230 STORE_NAME              18 (sanidade)
+
+158         232 PUSH_NULL
+            234 LOAD_BUILD_CLASS
+            236 LOAD_CONST              19 (<code object _Ref at 0x0000019C3963CCF0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\gf256.py", line 158>)
+            238 MAKE_FUNCTION            0
+            240 LOAD_CONST              20 ('_Ref')
+            242 CALL                     2
+            250 STORE_NAME              19 (_Ref)
+
+205         252 LOAD_NAME               20 (__name__)
+            254 LOAD_CONST              21 ('__main__')
+            256 COMPARE_OP              40 (==)
+            260 POP_JUMP_IF_FALSE       71 (to 404)
+
+206         262 LOAD_CONST               1 (0)
+            264 LOAD_CONST               9 (None)
+            266 IMPORT_NAME             21 (json)
+            268 STORE_NAME              21 (json)
+
+207         270 LOAD_CONST               1 (0)
+            272 LOAD_CONST               9 (None)
+            274 IMPORT_NAME             22 (sys)
+            276 STORE_NAME              22 (sys)
+
+208         278 PUSH_NULL
+            280 LOAD_NAME               18 (sanidade)
+            282 CALL                     0
+            290 STORE_NAME              23 (r)
+
+209         292 LOAD_NAME               22 (sys)
+            294 LOAD_ATTR               48 (stdout)
+            314 LOAD_ATTR               51 (NULL|self + reconfigure)
+            334 LOAD_CONST              22 ('utf-8')
+            336 KW_NAMES                23 (('encoding',))
+            338 CALL                     1
+            346 POP_TOP
+
+210         348 PUSH_NULL
+            350 LOAD_NAME               26 (print)
+            352 PUSH_NULL
+            354 LOAD_NAME               21 (json)
+            356 LOAD_ATTR               54 (dumps)
+            376 LOAD_NAME               23 (r)
+            378 LOAD_CONST              24 (False)
+            380 LOAD_CONST              25 (2)
+            382 KW_NAMES                26 (('ensure_ascii', 'indent'))
+            384 CALL                     3
+            392 CALL                     1
+            400 POP_TOP
+            402 RETURN_CONST             9 (None)
+
+205     >>  404 RETURN_CONST             9 (None)

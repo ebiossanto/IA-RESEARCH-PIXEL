@@ -1,0 +1,7 @@
+# Cadeia de custódia: o manifesto Ed25519 assina os BYTES em disco de cada evidência.
+# Com `core.autocrlf=true`, o Git reescreveria texto (LF -> CRLF) na próxima troca de
+# branch/clone e todos os SHA-256 assinados passariam a divergir — a verificação
+# `cadeia_custodia.py verificar --tudo` ficaria falsamente vermelha em outro ambiente.
+# `-text` desliga qualquer conversão: o que está no disco é exatamente o que vai pro
+# repositório e é exatamente o que o manifesto assina.
+* -text

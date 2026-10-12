@@ -1,0 +1,119 @@
+{
+  "data": "2026-10-12",
+  "ensaio": "rotacao fim-a-fim: global (1 grau) e por-glifo com recomposicao",
+  "afirmacao_testada": "mensagem recuperada com rotacao global de 1 grau e rotacoes por-glifo de ate 15 graus",
+  "pagina_shape": [
+    96,
+    38932
+  ],
+  "n_glifos_codificados": 512,
+  "n_glifos_segmentados": 512,
+  "config": {
+    "glifo": "O",
+    "M": 4,
+    "dim": 2,
+    "tipo_caracteristica": "centroide",
+    "amplitude": 0.55,
+    "tamanho_px": 64,
+    "supersampling": 4,
+    "nsimbolos_paridade": 32,
+    "k_rs": 32,
+    "semente_constelacao": 20261011,
+    "n_calibracao": 8
+  },
+  "nonce_hex": "0e0e0e0e0e0e0e0e0e0e0e0e",
+  "globais": [
+    {
+      "graus": 1.0,
+      "shape_apos": [
+        776,
+        38928
+      ],
+      "tempo_canal_s": 0.6,
+      "ok": false,
+      "mensagem_correta": false,
+      "mensagem": "",
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.24
+    }
+  ],
+  "por_glifo": [
+    {
+      "graus": 0.0,
+      "tempo_canal_s": 0.0,
+      "ok": true,
+      "mensagem_correta": true,
+      "mensagem": "PIXEL",
+      "diagnostico": "ok",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.15
+    },
+    {
+      "graus": 1.0,
+      "tempo_canal_s": 0.2,
+      "ok": false,
+      "mensagem_correta": false,
+      "mensagem": "",
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.17
+    },
+    {
+      "graus": 2.0,
+      "tempo_canal_s": 0.2,
+      "ok": false,
+      "mensagem_correta": false,
+      "mensagem": "",
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: nº de raízes (0) ≠ grau (2) (erros > t ou colisão)",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.17
+    },
+    {
+      "graus": 5.0,
+      "tempo_canal_s": 0.2,
+      "ok": false,
+      "mensagem_correta": false,
+      "mensagem": "",
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.18
+    },
+    {
+      "graus": 10.0,
+      "tempo_canal_s": 0.2,
+      "ok": false,
+      "mensagem_correta": false,
+      "mensagem": "",
+      "diagnostico": "Reed-Solomon rejeitou o bloco 0: nº de raízes (0) ≠ grau (2) (erros > t ou colisão)",
+      "n_glifos": 512,
+      "erros_rs_corrigidos": 0,
+      "tempo_decod_s": 2.17
+    }
+  ],
+  "saneamento_theta0": {
+    "ok": true,
+    "mensagem_correta": true,
+    "mensagem": "PIXEL",
+    "diagnostico": "ok",
+    "n_glifos": 512,
+    "erros_rs_corrigidos": 0,
+    "tempo_decod_s": 2.19
+  },
+  "veredito": "REFUTADO",
+  "detalhe": {
+    "globais_todos_corretos": false,
+    "por_glifo_ate_15_todos_corretos": false,
+    "por_glifo_30graus": null
+  },
+  "limites": [
+    "rotacao global so ate 1 grau: acima disso a memoria estoura (C-01/C-02)",
+    "rotacao por-glifo nao modela deslocamento entre glifos (skew global)",
+    "nenhum ensaio com hardware de impressao"
+  ]
+}

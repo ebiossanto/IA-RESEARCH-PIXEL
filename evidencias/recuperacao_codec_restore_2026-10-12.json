@@ -1,0 +1,82 @@
+{
+  "fase": "restore",
+  "gerado_utc": "2026-10-12T13:43:47Z",
+  "interpretação": "Recuperação de codec_glifos a partir de bytecode CPython 3.12 preservado em __pycache__ após perda dos fontes .py em 2026-10-12.",
+  "cpython": "3.12.10",
+  "magic": "cb0d0d0a",
+  "itens": [
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\gf256.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\gf256.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "c485fda77389fcaf3046f4bdfa0ad149abf8e41c763d373b4ff534b9443635b6",
+      "sha256_destino": "c485fda77389fcaf3046f4bdfa0ad149abf8e41c763d373b4ff534b9443635b6",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\reedsolomon.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\reedsolomon.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "662021edb117403661e73f788186459db165f1bb4d2be529b6771b341126014e",
+      "sha256_destino": "662021edb117403661e73f788186459db165f1bb4d2be529b6771b341126014e",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\bezier.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\bezier.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "ef99fd0fb4b322d54f07834e9842da6b0a33b1dbb7a6fc48b8e1f6a04b2dd312",
+      "sha256_destino": "ef99fd0fb4b322d54f07834e9842da6b0a33b1dbb7a6fc48b8e1f6a04b2dd312",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\carateristicas.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\carateristicas.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "0fcbedc424db62287acc6eb4994d677bc70201cb613ac83f7fc1ba0afd087a64",
+      "sha256_destino": "0fcbedc424db62287acc6eb4994d677bc70201cb613ac83f7fc1ba0afd087a64",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\codebook.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\codebook.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "19a4339249f6db3eeb7fa4cc11c21a9ebe02d5ed0f2bd044d1066fc946543a24",
+      "sha256_destino": "19a4339249f6db3eeb7fa4cc11c21a9ebe02d5ed0f2bd044d1066fc946543a24",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\codec.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\codec.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "d0fbf0d81f3ea813bc12306e8cf2625c089e443e232ed05438bda2b63cee6422",
+      "sha256_destino": "d0fbf0d81f3ea813bc12306e8cf2625c089e443e232ed05438bda2b63cee6422",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\canal.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\canal.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "4f5139845af64a804694415958aa4495b38acf4436efe930161f20891ff85a92",
+      "sha256_destino": "4f5139845af64a804694415958aa4495b38acf4436efe930161f20891ff85a92",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\experimentos.cpython-312.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\experimentos.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "0be08ce0e68090cba9dd14fbb019aaaff7fa14e328d3433c9f62e769b363a50d",
+      "sha256_destino": "0be08ce0e68090cba9dd14fbb019aaaff7fa14e328d3433c9f62e769b363a50d",
+      "hash_identico": true
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\__pycache__\\testes_codec_glifos.cpython-312-pytest-9.1.1.pyc",
+      "destino": "02_DESENVOLVIMENTO\\B_Glifos\\testes_codec_glifos.pyc",
+      "acao": "restaurado",
+      "sha256_origem": "7ff4e52ede49aa476e312994b1fdd18dd091be857f1b40d2da3fb53e03bfe0b1",
+      "sha256_destino": "7ff4e52ede49aa476e312994b1fdd18dd091be857f1b40d2da3fb53e03bfe0b1",
+      "hash_identico": true
+    }
+  ],
+  "ok": true
+}

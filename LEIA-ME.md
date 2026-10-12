@@ -2,12 +2,18 @@
 
 **Autor da ideia:** Euzebio Soares Dos Santos
 **Organização desta pasta:** 03/10/2026
-**Conteúdo:** 42 arquivos — 23 `.md` (incluindo este índice), 18 `.py`, 1 `.json`.
-Organizado em 4 etapas: `01` início → `02` meio → `03` provas → `04` plano até a conclusão.
+**Conteúdo:** 141 arquivos — 46 `.md` (incluindo este índice), 38 `.py`, 15 `.json`
+(contagem de 12/10/2026, incluindo o material recebido em 11/10 e a verificação executável).
+Organizado em 5 etapas: `01` início → `02` meio → `03` provas → `04` plano até a conclusão
+→ `05` produção/certificação (mais `scripts/`, `evidencias/`, `tests/`).
 
-> Esta pasta é uma **cópia de trabalho organizada**. Os arquivos originais (antes da reorganização)
-> continuam intactos em `C:\Users\Euzébio Soares\Desktop\Desktop\Imaginação\Cifra\`,
+> Esta pasta é uma **cópia de trabalho organizada**. A nota original dizia que os arquivos
+> originais (antes da reorganização) continuam intactos em `C:\Users\Euzébio Soares\Desktop\Desktop\Imaginação\Cifra\`,
 > `E:\Users\Euzebio\Desktop\projetos\Imaginação\Cifra\` e `C:\Users\Euzébio Soares\Downloads\Downloads\`.
+> **Errata 12/10/2026:** busca exaustiva nesta máquina mostrou que **nenhum desses caminhos
+> existe** (`Imaginação\` existe, mas sem subpasta `Cifra`). Não há cópia local dos arquivos
+> apagados nem dos fontes `.py` do codec (só bytecode, recuperado como `.pyc`).
+> Cobertura da busca em `03_PROVAS_e_RESULTADOS\RECUPERACAO_DE_MATERIAIS_2026-10-12.md`.
 
 ---
 
@@ -33,8 +39,17 @@ PIXEL\
 │
 ├── 01_INICIO_Origem\               ← DE ONDE VEIO (4 arquivos)
 ├── 02_DESENVOLVIMENTO\             ← O QUE FOI CONSTRUÍDO (frentes A, B, C + material bruto)
-├── 03_PROVAS_e_RESULTADOS\         ← O QUE ESTÁ PROVADO/TESTADO (3 arquivos)
-└── 04_PLANO_ATE_A_CONCLUSAO\       ← O QUE FAZER ATÉ TERMINAR (4 arquivos)
+├── 03_PROVAS_e_RESULTADOS\         ← O QUE ESTÁ PROVADO/TESTADO (docs + execucoes\)
+├── 04_PLANO_ATE_A_CONCLUSAO\       ← O QUE FAZER ATÉ TERMINAR (4 arquivos)
+│
+├── 05_PRODUCAO_E_CERTIFICACAO\     ← CRITÉRIOS DE CERTIFICAÇÃO, REVISÃO DE SEGURANÇA,
+│                                     MATERIAL RECEBIDO 11/10 (novo)
+├── scripts\                        ← VERIFICAÇÃO EXECUTÁVEL (recuperação, auditoria,
+│                                     ensaios, cadeia de custódia) (novo 12/10)
+├── evidencias\                     ← SAÍDAS DE MÁQUINA (JSON), dis\, cadeia\ (novo 12/10)
+├── tests\                          ← testes das ferramentas de scripts\ (novo 12/10)
+└── dissipação de informação\       ← LINHA DE PESQUISA SEPARADA: Teoria da Dimensão
+                                      Estrutural (nova 12/10, com errata gerada)
 ```
 
 ### `01_INICIO_Origem\` — a semente e as primeiras versões
@@ -92,6 +107,37 @@ PIXEL\
 | `Sintese_Rigorosa_e_Provas.md` | **Documento mais autoritativo.** Auditoria com rótulos `[DEF] [PROP] [COND] [HIP] [ENG] [ERRATA]`, separa as construções A/B/C, dá as provas e a errata **E1–E10**. É a referência para decidir o que pode ser alegado |
 | `RIC_Relatorio_Codificacao_e_Continuidade.md` | **Resultado experimental vigente da frente C** (21/09): rotação ≥ 10° falha; abordagens A e B não funcionaram em imagens. Substitui os relatórios anteriores |
 | `RIC_Resultados_Regenerados.md` | **Números da frente C regenerados do código** (03/10): enumeração, distância, alfabeto `d_min=5`, canal (51,4% a 3 erros), equivariância (41,8% vs 100%), estabilidade por 5 seeds e **errata R1**. Substitui os dois relatórios apagados |
+| `RECUPERACAO_DE_MATERIAIS_2026-10-12.md` | **(novo)** o que se perdeu em 12/10, o que foi recuperado dos `.pyc`, cobertura da busca por backups e a lacuna `test_canonicizacao_reduz_rotacao_a_mesmo_phi` |
+| `RECUPERACAO_E_RECONSTRUCAO_DAS_FONTES_PERDIDAS.md` | **(novo)** método de recuperação (magic/hash/`dis`), prova de fidelidade pela suíte, lacunas do bytecode e rota para reescrever fonte `.py` auditável |
+| `execucoes\` | **(novo)** logs + `junit.xml` de cada execução (suíte do codec, rotação, auditoria) — é o que se reexecuta para falsear |
+
+### `05_PRODUCAO_E_CERTIFICACAO\` — o que falta para produto (novo em 11–12/10)
+
+| Arquivo | Papel |
+|---|---|
+| `CRITERIOS_FORMAIS_DE_CERTIFICACAO.md` | **(novo)** Gate 0 + critérios por área (funcional, canal, cripto, evidência, alegação) com método de verificação e o que **pode/não pode** ser alegado hoje |
+| `LACUNAS_ENTRE_PRODUCAO_E_VERIFICACAO.md` | **(novo)** matriz "afirmação × comando" — o que os documentos declaram vs. o que os scripts provam |
+| `REVISAO_CRIPTOGRAFICA_E_SEGURANCA.md` | **(novo)** dossiê da auditoria `scripts/auditoria_codec.py` (itens A-01…A-13) + o que depende de revisor independente |
+| `recebido_2026-10-11\zip1..zip3\` | material de entrega de 11/10 (CLI `pixel_cli.py`, declaração de conformidade, `SKILL.md`) — extraído sem sobrescrever nada |
+
+### `scripts\` + `evidencias\` + `tests\` — verificação executável (novo em 12/10)
+
+| Artefato | Papel |
+|---|---|
+| `scripts/recupera_codec_pyc.py` | valida magic do `.pyc`, restaura cópia *sourceless*, gera `dis` |
+| `scripts/auditoria_codec.py` | itens A-01…A-13 (round-trip, determinismo, chave errada, truncamento, adulteração, nonce, indistinguibilidade, capacidade, GF/RS) → `evidencias/auditoria_codec_<data>.json` |
+| `scripts/ensaio_rotacao_glifos.py` | rotação fim-a-fim com saneamento θ=0 → `evidencias/ensaio_rotacao_glifos_<data>.json` |
+| `scripts/matriz_canais_foco.py` | matriz de canais (PNG/JPEG/ruído/impressão) + equivalência da rotação corrigida |
+| `scripts/cadeia_custodia.py` | manifesto SHA-256 encadeado + assinatura Ed25519 (chave privada **fora** do repositório) |
+| `scripts/verifica_teoria_estrutural.py` | conferência numérica dos docs da frente "dissipação de informação" → erratas |
+| `tests/test_cadeia_custodia.py` | 9 testes da cadeia (falsificações de corpo/arquivo/assinatura/elo + 2 regressões) |
+| `evidencias\` | JSONs de máquina: recuperação, auditoria, rotação, teoria, `dis\`, `cadeia\` |
+
+### `dissipação de informação\` — linha de pesquisa separada (novo em 12/10)
+
+| Arquivo | Papel |
+|---|---|
+| `Teoria.md`, `Teoria_Simplificada.md`, `Teoria propria.md` | Teoria da Dimensão Estrutural — **não confundir com as frentes A/B/C**; números conferidos por `scripts/verifica_teoria_estrutural.py` (40 confirmados, **3 erratas** abertas) |
 
 ### `04_PLANO_ATE_A_CONCLUSAO\` — o caminho até o fim
 
@@ -116,7 +162,10 @@ PIXEL\
 
 ## O que foi apagado nesta reorganização (5 arquivos)
 
-Todos foram verificados **byte a byte (SHA-256)** contra os backups antes da remoção.
+Todos foram verificados **byte a byte (SHA-256)** contra os backups antes da remoção
+(afirmação histórica de 03/10; **os backups não existem mais nesta máquina** — ver
+errata no topo e em `03_PROVAS_e_RESULTADOS\RECUPERACAO_DE_MATERIAIS_2026-10-12.md`,
+a verificação de 03/10 não é repetível hoje).
 
 | Arquivo apagado | Motivo |
 |---|---|
@@ -151,6 +200,17 @@ python run_image_test.py                # experimento com imagens (lento: 100 tr
 
 cd "..\..\B_Glifos"
 python prototipo_centroides_bezier.py   # evidência numérica do centroide subpixel
+
+# --- verificação executável (12/10; rodar na raiz PIXEL com o .venv local) ---
+cd "PIXEL"
+.venv\Scripts\python.exe scripts\recupera_codec_pyc.py --check    # 9 .pyc validados
+.venv\Scripts\python.exe -m pytest "02_DESENVOLVIMENTO\B_Glifos\test_recuperado_pytest.py" -v -rs
+$env:PIXEL_RIGOR="1"; .venv\Scripts\python.exe -m pytest "02_DESENVOLVIMENTO\B_Glifos\test_recuperado_pytest.py" -v   # 23 passed (~12 min)
+.venv\Scripts\python.exe scripts\auditoria_codec.py                # A-01…A-13 → evidencias\
+.venv\Scripts\python.exe scripts\ensaio_rotacao_glifos.py          # rotação fim-a-fim (exit 1 = refutado)
+.venv\Scripts\python.exe scripts\verifica_teoria_estrutural.py     # exit 1 = errata aberta
+.venv\Scripts\python.exe -m pytest tests\ -v                       # 9 testes da cadeia de custódia
+.venv\Scripts\python.exe scripts\cadeia_custodia.py verificar --tudo
 ```
 
 Os imports são absolutos: os scripts precisam ser executados **com o cwd dentro de `ric\`**.
@@ -165,12 +225,33 @@ Os relatórios citam caminhos antigos (`C:\Users\Euzebio\Desktop\Imaginação\..
 frente A, errata E1–E10. **A construção B (glifos) é o que vale seguir;** a C (alçapão/RIC) é
 hipótese ainda em teste e a A ficou apenas como exercício de engenharia.
 
-**Não demonstrado** (não alegar): indistinguibilidade esteganográfica, robustez a JPEG/impressão,
-post-compromise secrecy, novidade patenteável.
+**Estado em 12/10/2026 (executável, tudo falseável):**
 
-**Próximo passo concreto** (item 47 do documento V1): construir o **protótipo de 4 estados**,
-medir o limite de separação do codebook e rodar o Experimento A (capacidade) — sem escrever
-mais teoria antes de ter esse número. Depois: preencher `Trabalhos Relacionados e Originalidade.md`
-com a busca de anterioridade real (FontCode, AutoStegaFont, Soliton, Claycodes, Algebric Distortion).
+- **Codec recuperado dos `.pyc`** (fontes `.py` perdidos, nunca versionados): suíte verde
+  `20 passed + 3 skipped`, e **`23 passed`** com `PIXEL_RIGOR=1`
+  (`03_PROVAS_e_RESULTADOS\execucoes\codec_*_2026-10-12.junit.xml`).
+  Execução final combinada (codec + cadeia) após os ajustes: **29 passed, 3 skipped, exit 0**
+  (`execucoes\suite_final_2026-10-12.{log,junit.xml}`).
+- **Cadeia de custódia operante**: manifesto SHA-256 encadeado + assinatura Ed25519
+  (chave privada fora do repositório), com 9 testes em `tests\`.
+- **Rotação REFUTADA no codec de glifos**: saneamento θ=0 correto, mas 1° (global ou
+  por-glifo) já recusa o bloco RS — `evidencias\ensaio_rotacao_glifos_2026-10-12.json`.
+  Robustez a rotação **não pode ser alegada** (a frente C já sofria do mesmo sintoma).
+- **Indistinguibilidade REFUTADA** pela estatística simples de massa de tinta (item A-09 da
+  auditoria); o próprio docstring do codec já desmonta a alegação.
+- **Auditoria A-01…A-13** em `scripts\auditoria_codec.py` → `evidencias\auditoria_codec_2026-10-12.json`.
+- **3 erratas** abertas nos documentos da nova linha "dissipação de informação"
+  (`scripts\verifica_teoria_estrutural.py` sai com código 1).
 
-**Nada em produção sem auditoria.**
+**Não demonstrado** (não alegar): indistinguibilidade esteganográfica, robustez a
+JPEG/impressão/**rotação**, post-compromise secrecy, novidade patenteável, **certificação**.
+
+**Próximo passo concreto**: corrigir a canonicização/decodificação até
+`ensaio_rotacao_glifos.py` passar a partir de 1° (é o maior déficit funcional), reescrever
+os fontes `.py` do codec a partir do `dis` (método em
+`03_PROVAS_e_RESULTADOS\RECUPERACAO_E_RECONSTRUCAO_DAS_FONTES_PERDIDAS.md`) e depois
+preencher `Trabalhos Relacionados e Originalidade.md` com a busca de anterioridade real
+(FontCode, AutoStegaFont, Soliton, Claycodes, Algebric Distortion).
+
+**Nada em produção sem auditoria** — e a auditoria hoje é *interna*; revisão independente
+está listada como Gate 0 em `05_PRODUCAO_E_CERTIFICACAO\CRITERIOS_FORMAIS_DE_CERTIFICACAO.md`.

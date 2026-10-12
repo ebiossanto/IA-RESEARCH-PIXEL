@@ -15,3 +15,26 @@ Thumbs.db
 *.png
 *.jpg
 !docs/**/*.png
+
+# --------------------------------------------------------------------------
+# RECUPERAÇÃO 2026-10-12: os fontes *.py de codec_glifos/ e de
+# testes_codec_glifos.py foram removidos do disco e nunca versionados.
+# Restavam apenas os .pyc; eles foram restaurados por
+# scripts/recupera_codec_pyc.py e são versionados DE PROPÓSITO para que o
+# código recuperado não se perca de novo. O .dis auditável está em
+# evidencias/dis/.
+!02_DESENVOLVIMENTO/B_Glifos/codec_glifos/*.pyc
+!02_DESENVOLVIMENTO/B_Glifos/testes_codec_glifos.pyc
+
+# Cadeia de custódia: a chave PRIVADA fica fora do repositório
+# (%USERPROFILE%\.pixel\chaves). Nada de *.pem aqui dentro.
+*.pem
+
+# EXCEÇÃO ÚNICA e nominal: a chave PÚBLICA versionada é pré-requisito de
+# verificação em qualquer clone (`cadeia_custodia.py verificar` aborta com
+# "chave publica versionada ausente" sem ela). Um clone sem este arquivo não
+# prova nada — por isso ela é versionada, enquanto a privada NUNCA entra.
+# (Exceção nominal, não `evidencias/chaves/*.pem`: se um *.pem cair nessa
+# pasta, ele continua bloqueado a menos que seja declarado aqui de propósito.)
+!evidencias/chaves/chave_ed25519_pixel.pem
+

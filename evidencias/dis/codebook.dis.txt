@@ -1,0 +1,126 @@
+# dis de codebook.cpython-312.pyc
+# sha256=19a4339249f6db3eeb7fa4cc11c21a9ebe02d5ed0f2bd044d1066fc946543a24
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ('Codebook geométrico: constelações M-árias, d_min e classificadores.\n\nO que é medido aqui (e por quê)\n-------------------------------\nO item 47 do plano V1 manda, antes de qualquer outra coisa:\n\n    "construir o protótipo 4-estados e medir experimentalmente o limite\n     de separação do codebook"    →    C4 → Φ → Σ → d_M → BER → d_min\n\nEste módulo fornece exatamente essa cadeia:\n\n* :func:`constelacao` — os ``M`` pontos ``(Δx, Δy, Δw, Δα)`` nominalmente\n  aplicados aos pontos de controle Bézier.\n* :class:`CodebookAjustado` — resultado do ajuste: médias **medidas**\n  ``μ_i``, covariância intra-classe ``Σ_w`` e distância mínima **medida**\n  ``d_min``. O decodificador usa ``μ_i`` medido, não o nominal, porque é\n  isso que existe de fato depois da rasterização.\n* :func:`classificar` — vizinho mais próximo por distância euclidiana (D1)\n  ou de Mahalanobis (D2), exatamente a comparação D1/D2/D3 exigida pelo\n  experimento 2 (§41): "Se D2 não melhorar D1, remover Mahalanobis".\n\nO que **não** é alegado\n-----------------------\n``d_min`` é uma distância no espaço das características Φ. **Não** é\ndistância topológica, **não** é bottleneck, e **não** é "bits de\nsegurança". É a grandeza que decide se o decodificador por vizinho mais\npróximo é correto sob erro limitado — nada mais.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 30           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 32          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('dataclass', 'field'))
+             22 IMPORT_NAME              3 (dataclasses)
+             24 IMPORT_FROM              4 (dataclass)
+             26 STORE_NAME               4 (dataclass)
+             28 IMPORT_FROM              5 (field)
+             30 STORE_NAME               5 (field)
+             32 POP_TOP
+
+ 33          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('Callable', 'Sequence'))
+             38 IMPORT_NAME              6 (typing)
+             40 IMPORT_FROM              7 (Callable)
+             42 STORE_NAME               7 (Callable)
+             44 IMPORT_FROM              8 (Sequence)
+             46 STORE_NAME               8 (Sequence)
+             48 POP_TOP
+
+ 35          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               5 (None)
+             54 IMPORT_NAME              9 (numpy)
+             56 STORE_NAME              10 (np)
+
+ 37          58 BUILD_LIST               0
+             60 LOAD_CONST               6 (('constelacao', 'medir_d_min', 'CodebookAjustado', 'ajustar', 'classificar', 'distancia_euclidiana', 'distancia_mahalanobis'))
+             62 LIST_EXTEND              1
+             64 STORE_NAME              11 (__all__)
+
+ 51          66 NOP
+
+ 52          68 NOP
+
+ 51          70 LOAD_CONST              17 ((2, None, 20261011))
+
+ 52          72 NOP
+
+ 51          74 NOP
+
+ 52          76 NOP
+
+ 51          78 LOAD_CONST              18 (('M', 'int', 'dim', 'int', 'amplitudes', 'Sequence[float] | None', 'semente', 'int', 'return', 'np.ndarray'))
+             80 LOAD_CONST               7 (<code object constelacao at 0x0000019C39438A00, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 51>)
+             82 MAKE_FUNCTION            5 (defaults, annotations)
+             84 STORE_NAME              12 (constelacao)
+
+ 98          86 LOAD_CONST              19 (('pontos', 'np.ndarray', 'return', 'tuple[float, tuple[int, int]]'))
+             88 LOAD_CONST               8 (<code object medir_d_min at 0x0000019C394402D0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 98>)
+             90 MAKE_FUNCTION            4 (annotations)
+             92 STORE_NAME              13 (medir_d_min)
+
+110          94 PUSH_NULL
+             96 LOAD_NAME                4 (dataclass)
+             98 LOAD_CONST               9 (True)
+            100 KW_NAMES                10 (('frozen',))
+            102 CALL                     1
+
+111         110 PUSH_NULL
+            112 LOAD_BUILD_CLASS
+            114 LOAD_CONST              11 (<code object CodebookAjustado at 0x0000019C3959DFD0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 110>)
+            116 MAKE_FUNCTION            0
+            118 LOAD_CONST              12 ('CodebookAjustado')
+            120 CALL                     2
+
+110         128 CALL                     0
+
+111         136 STORE_NAME              14 (CodebookAjustado)
+
+161         138 LOAD_CONST              20 (('phi', 'np.ndarray', 'pontos', 'np.ndarray', 'return', 'np.ndarray'))
+            140 LOAD_CONST              13 (<code object distancia_euclidiana at 0x0000019C395762A0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 161>)
+            142 MAKE_FUNCTION            4 (annotations)
+            144 STORE_NAME              15 (distancia_euclidiana)
+
+166         146 LOAD_CONST              21 (('phi', 'np.ndarray', 'medias', 'np.ndarray', 'sigma_inv', 'np.ndarray', 'return', 'np.ndarray'))
+            148 LOAD_CONST              14 (<code object distancia_mahalanobis at 0x0000019C3956EB80, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 166>)
+            150 MAKE_FUNCTION            4 (annotations)
+            152 STORE_NAME              16 (distancia_mahalanobis)
+
+172         154 LOAD_CONST              22 (('mahalanobis',))
+            156 LOAD_CONST              23 (('phi', 'np.ndarray', 'cb', 'CodebookAjustado', 'metodo', 'str', 'return', 'tuple[int, np.ndarray]'))
+            158 LOAD_CONST              15 (<code object classificar at 0x0000019C38F3F120, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 172>)
+            160 MAKE_FUNCTION            5 (defaults, annotations)
+            162 STORE_NAME              17 (classificar)
+
+189         164 NOP
+
+190         166 NOP
+
+186         168 LOAD_CONST              24 (('centroide', 1e-09))
+
+187         170 NOP
+
+186         172 NOP
+
+188         174 NOP
+
+186         176 NOP
+
+189         178 NOP
+
+186         180 NOP
+
+190         182 NOP
+
+186         184 NOP
+
+191         186 NOP
+
+186         188 LOAD_CONST              25 (('pontos_nominais', 'np.ndarray', 'amostras_por_estado', 'Sequence[np.ndarray]', 'tipo', 'str', 'regularizacao', 'float', 'return', 'CodebookAjustado'))
+            190 LOAD_CONST              16 (<code object ajustar at 0x0000019C3944DA90, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\codebook.py", line 186>)
+            192 MAKE_FUNCTION            5 (defaults, annotations)
+            194 STORE_NAME              18 (ajustar)
+            196 RETURN_CONST             5 (None)

@@ -1,0 +1,481 @@
+{
+ "ambiente": {
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "pillow": "12.3.0",
+  "cryptography": "50.0.2",
+  "plataforma": "Windows-10-10.0.19045-SP0",
+  "data": "2026-10-12"
+ },
+ "semente": 20261011,
+ "experimento_A": {
+  "experimento": "A_capacidade",
+  "criterio": "2ε < δ_min (§40). 'conservador' usa o pior caso (ε_max); 'p99' usa o percentil 99 das amostras limpas. Os dois são reportados; nenhum é escondido.",
+  "linhas": [
+   {
+    "M": 2,
+    "bits_por_glifo": 1.0,
+    "d_min_nominal": 1.1,
+    "d_min_medido": 0.011989,
+    "eps_max": 0.03414,
+    "eps_p99": 0.032538,
+    "eps_medio": 0.014945,
+    "criterio_conservador_2epsmax_lt_dmin": false,
+    "criterio_p99_2eps99_lt_dmin": false,
+    "margem_p99": -0.026543,
+    "condicao_sigma": 63.513
+   },
+   {
+    "M": 4,
+    "bits_por_glifo": 2.0,
+    "d_min_nominal": 0.777817,
+    "d_min_medido": 0.008084,
+    "eps_max": 0.03414,
+    "eps_p99": 0.029466,
+    "eps_medio": 0.012942,
+    "criterio_conservador_2epsmax_lt_dmin": false,
+    "criterio_p99_2eps99_lt_dmin": false,
+    "margem_p99": -0.025424,
+    "condicao_sigma": 3.684
+   },
+   {
+    "M": 8,
+    "bits_por_glifo": 3.0,
+    "d_min_nominal": 0.420952,
+    "d_min_medido": 0.009864,
+    "eps_max": 0.03414,
+    "eps_p99": 0.028902,
+    "eps_medio": 0.012238,
+    "criterio_conservador_2epsmax_lt_dmin": false,
+    "criterio_p99_2eps99_lt_dmin": false,
+    "margem_p99": -0.02397,
+    "condicao_sigma": 5.439
+   },
+   {
+    "M": 16,
+    "bits_por_glifo": 4.0,
+    "d_min_nominal": 0.214599,
+    "d_min_medido": 0.003143,
+    "eps_max": 0.051851,
+    "eps_p99": 0.034113,
+    "eps_medio": 0.013492,
+    "criterio_conservador_2epsmax_lt_dmin": false,
+    "criterio_p99_2eps99_lt_dmin": false,
+    "margem_p99": -0.032542,
+    "condicao_sigma": 5.931
+   }
+  ],
+  "M_max_validado_conservador": null,
+  "M_max_validado_p99": null
+ },
+ "experimentos_B_C": {
+  "experimento": "B_C_ber_por_canal",
+  "mensagem": "PIXEL",
+  "nonce_hex": "0a0a0a0a0a0a0a0a0a0a0a0a",
+  "config": {
+   "glifo": "O",
+   "M": 4,
+   "dim": 2,
+   "tipo_caracteristica": "centroide",
+   "amplitude": 0.55,
+   "tamanho_px": 64,
+   "nsimbolos_paridade": 32,
+   "k_rs": 32,
+   "t_rs": 16,
+   "bits_por_glifo": 2.0,
+   "semente_constelacao": 20261011
+  },
+  "resumo_D2_mahalanobis": {
+   "canais_testados": 14,
+   "mensagens_corretas": 5,
+   "rejeicoes": 9,
+   "ber_simbolo_medio": 0.20447,
+   "canais_ber_zero": [
+    "blur_2.5",
+    "escala_2x",
+    "impressao_laser_sim",
+    "impressao_laser_sim_robusta",
+    "jpeg_100",
+    "png_sem_perda"
+   ]
+  },
+  "resumo_D1_euclidiano": {
+   "canais_testados": 14,
+   "mensagens_corretas": 5,
+   "rejeicoes": 9,
+   "ber_simbolo_medio": 0.233488,
+   "canais_ber_zero": [
+    "blur_2.5",
+    "escala_2x",
+    "impressao_laser_sim",
+    "impressao_laser_sim_robusta",
+    "jpeg_100",
+    "png_sem_perda"
+   ]
+  },
+  "canais": [
+   {
+    "canal": "blur_1.0",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.199219,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.199219,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 38.0
+   },
+   {
+    "canal": "blur_2.5",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 37.6
+   },
+   {
+    "canal": "escala_0.5x",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.609375,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 1.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 37.0
+   },
+   {
+    "canal": "escala_2x",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 39.0
+   },
+   {
+    "canal": "impressao_laser_sim",
+    "simulado": true,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 1,
+     "glifos_perdidos": 511,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 1,
+     "glifos_perdidos": 511,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 81.9
+   },
+   {
+    "canal": "impressao_laser_sim_robusta",
+    "simulado": true,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 1,
+     "glifos_perdidos": 511,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 1,
+     "glifos_perdidos": 511,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 50.3
+   },
+   {
+    "canal": "jpeg_100",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 45.7
+   },
+   {
+    "canal": "jpeg_50",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.277344,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.277344,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: posição de erro fora da palavra",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 44.1
+   },
+   {
+    "canal": "jpeg_75",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.201172,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.201172,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 35.3
+   },
+   {
+    "canal": "jpeg_90",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.201172,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.201172,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "Reed-Solomon rejeitou o bloco 0: correção rejeitada na revalidação (erros > t)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 35.4
+   },
+   {
+    "canal": "png_sem_perda",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.0,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 35.9
+   },
+   {
+    "canal": "recorte_90%",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.62039,
+     "n_glifos": 461,
+     "glifos_perdidos": 51,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.62039,
+     "n_glifos": 461,
+     "glifos_perdidos": 51,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 37.0
+   },
+   {
+    "canal": "rotacao_10graus",
+    "erro_experimental": "MemoryError((6856, 38358), dtype('float64'))"
+   },
+   {
+    "canal": "rotacao_15graus",
+    "erro_experimental": "MemoryError((2, 10170, 37631), dtype('int64'))"
+   },
+   {
+    "canal": "rotacao_1grau",
+    "erro_experimental": "MemoryError((776, 38928), dtype('float64'))"
+   },
+   {
+    "canal": "rotacao_5graus",
+    "erro_experimental": "MemoryError((2, 3489, 38793), dtype('int64'))"
+   },
+   {
+    "canal": "ruido_sigma0.01",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.003906,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 2
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.001953,
+     "n_glifos": 512,
+     "glifos_perdidos": 0,
+     "mensagem_correta": true,
+     "rejeitado": false,
+     "diagnostico": "ok",
+     "erros_rs_corrigidos": 1
+    },
+    "tempo_s": 127.8
+   },
+   {
+    "canal": "ruido_sigma0.03",
+    "simulado": false,
+    "n_glifos": 512,
+    "D2_mahalanobis": {
+     "ber_simbolo_pre_rs": 0.75,
+     "n_glifos": 665,
+     "glifos_perdidos": -153,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "D1_euclidiano": {
+     "ber_simbolo_pre_rs": 0.767578,
+     "n_glifos": 665,
+     "glifos_perdidos": -153,
+     "mensagem_correta": false,
+     "rejeitado": true,
+     "diagnostico": "sobra de 1 glifos (alinhamento M-ário)",
+     "erros_rs_corrigidos": 0
+    },
+    "tempo_s": 129.5
+   },
+   {
+    "canal": "ruido_sigma0.06",
+    "erro_experimental": "MemoryError((38932, 38932), dtype('float64'))"
+   },
+   {
+    "canal": "sal_e_pimenta_2%",
+    "erro_experimental": "ValueError('glifo sem tinta (M00 ≈ 0): imagem vazia ou limiar errado')"
+   }
+  ],
+  "nota_impressao": "Canais impressao_* sao SIMULADOS (modelo de retícula clustered-dot + ganho de tinta + textura + escaneamento). Nao substituem o Experimento Fase 8 com hardware real."
+ },
+ "tempo_total_s": 952.2
+}

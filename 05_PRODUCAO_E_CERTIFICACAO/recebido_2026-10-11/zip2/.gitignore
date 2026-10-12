@@ -1,0 +1,17 @@
+# Artefatos de execução
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Saídas de experimentos (gerar de novo com os scripts)
+*.png
+*.jpg
+!docs/**/*.png

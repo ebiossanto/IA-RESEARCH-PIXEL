@@ -1,0 +1,156 @@
+# dis de carateristicas.cpython-312.pyc
+# sha256=0fcbedc424db62287acc6eb4994d677bc70201cb613ac83f7fc1ba0afd087a64
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ('Extração de características Φ(glifo) e canonicização.\n\nContexto no plano V1\n--------------------\nO plano define (§16):\n\n    Φ(g) = [x_c, y_c, μ20, μ02, μ11, w, h]\n\ne o **primeiro experimento obrigatório** (§40) manda começar pela versão\nreduzida ``Φ = (x̄, ȳ)``. Este módulo implementa as duas versões e, acima\ndelas, uma etapa de **canonicização** sem a qual qualquer teste de rotação\nou escala mediria a robustez do *alinhamento*, e não a do código.\n\nCanonicização (o que torna o teste honesto)\n-------------------------------------------\nO pipeline é: ``imagem → segmentar → aparar → alinhar (PCA) → reamostrar →\nΦ``. Sem isso, uma rotação de 10° transladaria o centroide para fora do\ncodebook e o BER mediria apenas "o glifo saiu do lugar". Com isso, medimos\no que o plano quer medir: se a **forma** codificada sobrevive.\n\nLimitação declarada e relevante\n-------------------------------\nO alinhamento por eixo principal (PCA) é definido **módulo 180°**: dois\nglifos relacionados por uma rotação de 180° produzem o mesmo alinhamento.\nPara o anel ``O`` isso é irrelevante (glifo simétrico). Para glifos\nassimétricos (``L``, ``Z``, ``2``...) isso é uma **ambiguidade real** que\nreduz a faixa de rotação suportada a ±90°. Isto está registrado aqui e deve\nser reportado nos resultados - não escondido.\n\nConvenção de intensidade: **tinta = 1** (idêntica a `bezier.py`).\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 33           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 35          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('dataclass',))
+             22 IMPORT_NAME              3 (dataclasses)
+             24 IMPORT_FROM              4 (dataclass)
+             26 STORE_NAME               4 (dataclass)
+             28 POP_TOP
+
+ 37          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               4 (None)
+             34 IMPORT_NAME              5 (numpy)
+             36 STORE_NAME               6 (np)
+
+ 39          38 BUILD_LIST               0
+             40 LOAD_CONST               5 (('extração', 'carateristicas_centroide', 'carateristicas_completas', 'segmentar', 'aparar', 'alinhar_pca', 'canonica', 'extrair', 'DIMS'))
+             42 LIST_EXTEND              1
+             44 STORE_NAME               7 (__all__)
+
+ 51          46 LOAD_CONST               6 (64)
+             48 STORE_NAME               8 (LADO_CANONICO)
+
+ 57          50 LOAD_CONST              28 (('g', 'np.ndarray', 'return', 'float'))
+             52 LOAD_CONST               7 (<code object massa at 0x0000019C3959BD30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 57>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               9 (massa)
+
+ 62          58 LOAD_CONST              29 (('g', 'np.ndarray', 'return', 'tuple[float, float]'))
+             60 LOAD_CONST               8 (<code object centroide at 0x0000019C39591F00, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 62>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME              10 (centroide)
+
+ 72          66 LOAD_CONST              30 (('g', 'np.ndarray', 'return', 'tuple[float, float, float]'))
+             68 LOAD_CONST               9 (<code object momentos_centrais at 0x0000019C39554E30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 72>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME              11 (momentos_centrais)
+
+ 83          74 LOAD_CONST              31 ((0.05,))
+             76 LOAD_CONST              32 (('g', 'np.ndarray', 'limiar', 'float', 'return', 'tuple[int, int, int, int]'))
+             78 LOAD_CONST              10 (<code object caixa_tinta at 0x0000019C3940F3B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 83>)
+             80 MAKE_FUNCTION            5 (defaults, annotations)
+             82 STORE_NAME              12 (caixa_tinta)
+
+ 96          84 LOAD_CONST              33 ((0.12,))
+             86 LOAD_CONST              34 (('imagem', 'np.ndarray', 'limiar', 'float', 'return', 'np.ndarray'))
+             88 LOAD_CONST              12 (<code object segmentar at 0x0000019C3959BE30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 96>)
+             90 MAKE_FUNCTION            5 (defaults, annotations)
+             92 STORE_NAME              13 (segmentar)
+
+102          94 LOAD_CONST              35 ((0.06,))
+             96 LOAD_CONST              36 (('g', 'np.ndarray', 'proporcao', 'float', 'return', 'np.ndarray'))
+             98 LOAD_CONST              13 (<code object aparar at 0x0000019C396387B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 102>)
+            100 MAKE_FUNCTION            5 (defaults, annotations)
+            102 STORE_NAME              14 (aparar)
+
+116         104 LOAD_CONST              31 ((0.05,))
+            106 LOAD_CONST              37 (('g', 'np.ndarray', 'limiar', 'float', 'return', 'np.ndarray'))
+            108 LOAD_CONST              14 (<code object alinhar_pca at 0x0000019C3944E8C0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 116>)
+            110 MAKE_FUNCTION            5 (defaults, annotations)
+            112 STORE_NAME              15 (alinhar_pca)
+
+168         114 LOAD_NAME                8 (LADO_CANONICO)
+            116 BUILD_TUPLE              1
+            118 LOAD_CONST              38 (('g', 'np.ndarray', 'lado', 'int', 'return', 'np.ndarray'))
+            120 LOAD_CONST              15 (<code object reamostrar at 0x0000019C39188410, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 168>)
+            122 MAKE_FUNCTION            5 (defaults, annotations)
+            124 STORE_NAME              16 (reamostrar)
+
+185         126 LOAD_NAME                8 (LADO_CANONICO)
+
+186         128 LOAD_CONST              11 (0.12)
+            130 LOAD_CONST              16 (True)
+
+185         132 BUILD_TUPLE              3
+
+186         134 NOP
+
+185         136 NOP
+
+186         138 NOP
+
+185         140 NOP
+
+186         142 NOP
+
+185         144 LOAD_CONST              39 (('imagem', 'np.ndarray', 'lado', 'int', 'limiar_seg', 'float', 'aparar_borda', 'bool', 'return', 'np.ndarray'))
+            146 LOAD_CONST              17 (<code object canonica at 0x0000019C39576AF0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 185>)
+            148 MAKE_FUNCTION            5 (defaults, annotations)
+            150 STORE_NAME              17 (canonica)
+
+198         152 LOAD_CONST              40 (('g', 'np.ndarray', 'return', 'np.ndarray'))
+            154 LOAD_CONST              18 (<code object carateristicas_centroide at 0x0000019C3959E2B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 198>)
+            156 MAKE_FUNCTION            4 (annotations)
+            158 STORE_NAME              18 (carateristicas_centroide)
+
+208         160 LOAD_CONST              40 (('g', 'np.ndarray', 'return', 'np.ndarray'))
+            162 LOAD_CONST              19 (<code object carateristicas_completas at 0x0000019C3942A700, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 208>)
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              19 (carateristicas_completas)
+
+236         168 LOAD_CONST              20 (2)
+            170 LOAD_NAME               18 (carateristicas_centroide)
+            172 BUILD_TUPLE              2
+            174 LOAD_CONST              21 (7)
+            176 LOAD_NAME               19 (carateristicas_completas)
+            178 BUILD_TUPLE              2
+            180 LOAD_CONST              22 (('centroide', 'completa'))
+            182 BUILD_CONST_KEY_MAP      2
+            184 STORE_NAME              20 (DIMS)
+
+239         186 PUSH_NULL
+            188 LOAD_NAME                4 (dataclass)
+            190 LOAD_CONST              16 (True)
+            192 KW_NAMES                23 (('frozen',))
+            194 CALL                     1
+
+240         202 PUSH_NULL
+            204 LOAD_BUILD_CLASS
+            206 LOAD_CONST              24 (<code object Extração at 0x0000019C396307B0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 239>)
+            208 MAKE_FUNCTION            0
+            210 LOAD_CONST              25 ('Extração')
+            212 CALL                     2
+
+239         220 CALL                     0
+
+240         228 STORE_NAME              21 (Extração)
+
+248         230 LOAD_CONST              26 ('centroide')
+
+249         232 LOAD_NAME                8 (LADO_CANONICO)
+
+248         234 BUILD_TUPLE              2
+
+249         236 NOP
+
+248         238 NOP
+
+249         240 NOP
+
+248         242 LOAD_CONST              41 (('imagem', 'np.ndarray', 'tipo', 'str', 'lado', 'int', 'return', 'Extração'))
+            244 LOAD_CONST              27 (<code object extrair at 0x0000019C39638AB0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\codec_glifos\carateristicas.py", line 248>)
+            246 MAKE_FUNCTION            5 (defaults, annotations)
+            248 STORE_NAME              22 (extrair)
+            250 RETURN_CONST             4 (None)

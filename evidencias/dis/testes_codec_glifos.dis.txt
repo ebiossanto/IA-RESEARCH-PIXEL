@@ -1,0 +1,240 @@
+# dis de testes_codec_glifos.cpython-312-pytest-9.1.1.pyc
+# sha256=7ff4e52ede49aa476e312994b1fdd18dd091be857f1b40d2da3fb53e03bfe0b1
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 ("Suíte de testes do codec de glifos PIXEL (pytest).\n\nRápida (< ~3 min). Os harnesses EXAUSTIVOS (GF 256×256, RS com centenas de\nensaios, Experimentos A/B/C) são opt-in:\n\n    PIXEL_RIGOR=1 pytest testes_codec_glifos.py      (Windows: $env:PIXEL_RIGOR='1')\n\nCada teste é falsificável: falha = comportamento fora da especificação.\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 11           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 13          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (builtins)
+             24 STORE_NAME               4 (@py_builtins)
+             26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              5 (_pytest.assertion.rewrite)
+             32 IMPORT_FROM              6 (assertion)
+             34 SWAP                     2
+             36 POP_TOP
+             38 IMPORT_FROM              7 (rewrite)
+             40 STORE_NAME               8 (@pytest_ar)
+             42 POP_TOP
+             44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               3 (None)
+             48 IMPORT_NAME              9 (os)
+             50 STORE_NAME               9 (os)
+
+ 14          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               3 (None)
+             56 IMPORT_NAME             10 (sys)
+             58 STORE_NAME              10 (sys)
+
+ 16          60 LOAD_CONST               1 (0)
+             62 LOAD_CONST               3 (None)
+             64 IMPORT_NAME             11 (numpy)
+             66 STORE_NAME              12 (np)
+
+ 17          68 LOAD_CONST               1 (0)
+             70 LOAD_CONST               3 (None)
+             72 IMPORT_NAME             13 (pytest)
+             74 STORE_NAME              13 (pytest)
+
+ 19          76 LOAD_NAME               10 (sys)
+             78 LOAD_ATTR               28 (path)
+             98 LOAD_ATTR               31 (NULL|self + insert)
+            118 LOAD_CONST               1 (0)
+            120 LOAD_NAME                9 (os)
+            122 LOAD_ATTR               28 (path)
+            142 LOAD_ATTR               33 (NULL|self + join)
+            162 LOAD_NAME                9 (os)
+            164 LOAD_ATTR               28 (path)
+            184 LOAD_ATTR               35 (NULL|self + dirname)
+            204 LOAD_NAME               18 (__file__)
+            206 CALL                     1
+            214 LOAD_CONST               4 ('..')
+            216 LOAD_CONST               4 ('..')
+            218 CALL                     3
+            226 CALL                     2
+            234 POP_TOP
+
+ 21         236 LOAD_CONST               1 (0)
+            238 LOAD_CONST               5 (('bezier', 'canal', 'carateristicas', 'codec', 'gf256', 'reedsolomon'))
+            240 IMPORT_NAME             19 (codec_glifos)
+            242 IMPORT_FROM             20 (bezier)
+            244 STORE_NAME              20 (bezier)
+            246 IMPORT_FROM             21 (canal)
+            248 STORE_NAME              21 (canal)
+            250 IMPORT_FROM             22 (carateristicas)
+            252 STORE_NAME              22 (carateristicas)
+            254 IMPORT_FROM             23 (codec)
+            256 STORE_NAME              23 (codec)
+            258 IMPORT_FROM             24 (gf256)
+            260 STORE_NAME              24 (gf256)
+            262 IMPORT_FROM             25 (reedsolomon)
+            264 STORE_NAME              25 (reedsolomon)
+            266 POP_TOP
+
+ 24         268 LOAD_NAME                9 (os)
+            270 LOAD_ATTR               52 (environ)
+            290 LOAD_ATTR               55 (NULL|self + get)
+            310 LOAD_CONST               6 ('PIXEL_RIGOR')
+            312 CALL                     1
+            320 LOAD_CONST               7 ('1')
+            322 COMPARE_OP              40 (==)
+            326 STORE_NAME              28 (RIGOR)
+
+ 25         328 LOAD_CONST               8 (b'\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11\x11')
+            330 STORE_NAME              29 (CHAVE)
+
+ 29         332 PUSH_NULL
+            334 LOAD_NAME               23 (codec)
+            336 LOAD_ATTR               60 (Config)
+            356 LOAD_CONST               9 (64)
+            358 KW_NAMES                10 (('tamanho_px',))
+            360 CALL                     1
+            368 STORE_NAME              31 (CFG)
+
+ 35         370 LOAD_CONST              11 (<code object test_gf256_tabelas_cobrem_o_corpo at 0x0000019C393B1730, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 35>)
+            372 MAKE_FUNCTION            0
+            374 STORE_NAME              32 (test_gf256_tabelas_cobrem_o_corpo)
+
+ 43         376 LOAD_CONST              12 (<code object test_gf256_coerencia_com_referencia at 0x0000019C39442F20, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 43>)
+            378 MAKE_FUNCTION            0
+            380 STORE_NAME              33 (test_gf256_coerencia_com_referencia)
+
+ 50         382 LOAD_CONST              13 (<code object test_rs_round_trip_e_correcao at 0x0000019C39443EC0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 50>)
+            384 MAKE_FUNCTION            0
+            386 STORE_NAME              34 (test_rs_round_trip_e_correcao)
+
+ 64         388 LOAD_CONST              14 (<code object test_rs_rejeita_acima_de_t_sem_sucesso_falso at 0x0000019C39438A00, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 64>)
+            390 MAKE_FUNCTION            0
+            392 STORE_NAME              35 (test_rs_rejeita_acima_de_t_sem_sucesso_falso)
+
+ 78         394 LOAD_CONST              15 (<code object test_rs_garantia_d_min_por_construcao at 0x0000019C3944F220, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 78>)
+            396 MAKE_FUNCTION            0
+            398 STORE_NAME              36 (test_rs_garantia_d_min_por_construcao)
+
+ 89         400 LOAD_NAME               13 (pytest)
+            402 LOAD_ATTR               74 (mark)
+            422 LOAD_ATTR               77 (NULL|self + parametrize)
+            442 LOAD_CONST              16 ('M')
+            444 BUILD_LIST               0
+            446 LOAD_CONST              17 ((2, 4, 16, 256))
+            448 LIST_EXTEND              1
+            450 CALL                     2
+
+ 90         458 LOAD_CONST              18 (<code object test_bytes_simbolos_round_trip at 0x0000019C3922F080, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 89>)
+            460 MAKE_FUNCTION            0
+
+ 89         462 CALL                     0
+
+ 90         470 STORE_NAME              39 (test_bytes_simbolos_round_trip)
+
+ 96         472 LOAD_CONST              19 (<code object test_derivacao_de_chaves_separa_dominios at 0x0000019C39450140, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 96>)
+            474 MAKE_FUNCTION            0
+            476 STORE_NAME              40 (test_derivacao_de_chaves_separa_dominios)
+
+106         478 LOAD_CONST              20 (<code object test_compor_e_segmentar_round_trip at 0x0000019C39229F10, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 106>)
+            480 MAKE_FUNCTION            0
+            482 STORE_NAME              41 (test_compor_e_segmentar_round_trip)
+
+115         484 LOAD_CONST              21 (<code object test_canonicizacao_limita_rotacao at 0x0000019C393FEC90, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 115>)
+            486 MAKE_FUNCTION            0
+            488 STORE_NAME              42 (test_canonicizacao_limita_rotacao)
+
+130         490 LOAD_CONST              22 (<code object test_canais_registrados_e_rotulados at 0x0000019C3922AE40, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 130>)
+            492 MAKE_FUNCTION            0
+            494 STORE_NAME              43 (test_canais_registrados_e_rotulados)
+
+141         496 LOAD_CONST              37 ((b'OI',))
+            498 LOAD_CONST              38 (('msg', 'bytes'))
+            500 LOAD_CONST              23 (<code object _mini at 0x0000019C3963D020, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 141>)
+            502 MAKE_FUNCTION            5 (defaults, annotations)
+            504 STORE_NAME              44 (_mini)
+
+145         506 LOAD_CONST              24 (<code object test_codec_round_trip at 0x0000019C3922BA10, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 145>)
+            508 MAKE_FUNCTION            0
+            510 STORE_NAME              45 (test_codec_round_trip)
+
+152         512 LOAD_CONST              25 (<code object test_codec_round_trip_png8 at 0x0000019C3922C4A0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 152>)
+            514 MAKE_FUNCTION            0
+            516 STORE_NAME              46 (test_codec_round_trip_png8)
+
+166         518 LOAD_CONST              26 (<code object test_codec_chave_errada_e_rejeitada at 0x0000019C39444AF0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 166>)
+            520 MAKE_FUNCTION            0
+            522 STORE_NAME              47 (test_codec_chave_errada_e_rejeitada)
+
+173         524 LOAD_CONST              27 (<code object test_codec_deterministico at 0x0000019C3922CB00, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 173>)
+            526 MAKE_FUNCTION            0
+            528 STORE_NAME              48 (test_codec_deterministico)
+
+179         530 LOAD_CONST              28 (<code object test_resolucao_minima_charaterization at 0x0000019C3922D5D0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 179>)
+            532 MAKE_FUNCTION            0
+            534 STORE_NAME              49 (test_resolucao_minima_charaterization)
+
+193         536 LOAD_CONST              29 (<code object test_codec_truncamento_e_rejeitado at 0x0000019C3942C2E0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 193>)
+            538 MAKE_FUNCTION            0
+            540 STORE_NAME              50 (test_codec_truncamento_e_rejeitado)
+
+201         542 LOAD_CONST              30 (<code object test_codec_adulteracao_leve_e_corrigida at 0x0000019C3946BFF0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 201>)
+            544 MAKE_FUNCTION            0
+            546 STORE_NAME              51 (test_codec_adulteracao_leve_e_corrigida)
+
+229         548 LOAD_CONST              31 (<code object codebook_classificar at 0x0000019C3959BD30, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 229>)
+            550 MAKE_FUNCTION            0
+            552 STORE_NAME              52 (codebook_classificar)
+
+237         554 LOAD_NAME               13 (pytest)
+            556 LOAD_ATTR               74 (mark)
+            576 LOAD_ATTR              107 (NULL|self + skipif)
+            596 LOAD_NAME               28 (RIGOR)
+            598 UNARY_NOT
+            600 LOAD_CONST              32 ('PIXEL_RIGOR != 1 (harness exaustivo)')
+            602 KW_NAMES                33 (('reason',))
+            604 CALL                     2
+
+238         612 LOAD_CONST              34 (<code object test_rigor_gf256_exaustivo at 0x0000019C38F23C40, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 237>)
+            614 MAKE_FUNCTION            0
+
+237         616 CALL                     0
+
+238         624 STORE_NAME              54 (test_rigor_gf256_exaustivo)
+
+242         626 LOAD_NAME               13 (pytest)
+            628 LOAD_ATTR               74 (mark)
+            648 LOAD_ATTR              107 (NULL|self + skipif)
+            668 LOAD_NAME               28 (RIGOR)
+            670 UNARY_NOT
+            672 LOAD_CONST              32 ('PIXEL_RIGOR != 1 (harness exaustivo)')
+            674 KW_NAMES                33 (('reason',))
+            676 CALL                     2
+
+243         684 LOAD_CONST              35 (<code object test_rigor_rs_exaustivo at 0x0000019C3942CE90, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 242>)
+            686 MAKE_FUNCTION            0
+
+242         688 CALL                     0
+
+243         696 STORE_NAME              55 (test_rigor_rs_exaustivo)
+
+249         698 LOAD_NAME               13 (pytest)
+            700 LOAD_ATTR               74 (mark)
+            720 LOAD_ATTR              107 (NULL|self + skipif)
+            740 LOAD_NAME               28 (RIGOR)
+            742 UNARY_NOT
+            744 LOAD_CONST              32 ('PIXEL_RIGOR != 1 (harness exaustivo)')
+            746 KW_NAMES                33 (('reason',))
+            748 CALL                     2
+
+250         756 LOAD_CONST              36 (<code object test_rigor_codec_fase1 at 0x0000019C3940E8C0, file "C:\Users\Euzébio Soares\Desktop\PIXEL\02_DESENVOLVIMENTO\B_Glifos\testes_codec_glifos.py", line 249>)
+            758 MAKE_FUNCTION            0
+
+249         760 CALL                     0
+
+250         768 STORE_NAME              56 (test_rigor_codec_fase1)
+            770 RETURN_CONST             3 (None)

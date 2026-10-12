@@ -1,0 +1,64 @@
+{
+  "fase": "dis",
+  "gerado_utc": "2026-10-12T13:43:48Z",
+  "interpretação": "Recuperação de codec_glifos a partir de bytecode CPython 3.12 preservado em __pycache__ após perda dos fontes .py em 2026-10-12.",
+  "cpython": "3.12.10",
+  "magic": "cb0d0d0a",
+  "itens": [
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\gf256.cpython-312.pyc",
+      "dis": "evidencias\\dis\\gf256.dis.txt",
+      "sha256_dis": "f7a9a31e04f009fa1b8c7fbdc32ddfff5dadd0846d07358df9290119e31f7752",
+      "sha256_pyc": "c485fda77389fcaf3046f4bdfa0ad149abf8e41c763d373b4ff534b9443635b6"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\reedsolomon.cpython-312.pyc",
+      "dis": "evidencias\\dis\\reedsolomon.dis.txt",
+      "sha256_dis": "ead5cbcc273033379572d3048b68a198147106a6454477b8ba4d021ce3d4464c",
+      "sha256_pyc": "662021edb117403661e73f788186459db165f1bb4d2be529b6771b341126014e"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\bezier.cpython-312.pyc",
+      "dis": "evidencias\\dis\\bezier.dis.txt",
+      "sha256_dis": "047d7d39960cc6c974801f0118f59457b655b498cc9a913c157060438e094974",
+      "sha256_pyc": "ef99fd0fb4b322d54f07834e9842da6b0a33b1dbb7a6fc48b8e1f6a04b2dd312"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\carateristicas.cpython-312.pyc",
+      "dis": "evidencias\\dis\\carateristicas.dis.txt",
+      "sha256_dis": "80f825782b1723ff73beac83c7f4fbb32e298efbdc80ee818751c11aabd0ffef",
+      "sha256_pyc": "0fcbedc424db62287acc6eb4994d677bc70201cb613ac83f7fc1ba0afd087a64"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\codebook.cpython-312.pyc",
+      "dis": "evidencias\\dis\\codebook.dis.txt",
+      "sha256_dis": "c9a63f6d555d61c31114e86c0fd4e95da318f314350bf3e82a0299fa84c5b6ec",
+      "sha256_pyc": "19a4339249f6db3eeb7fa4cc11c21a9ebe02d5ed0f2bd044d1066fc946543a24"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\codec.cpython-312.pyc",
+      "dis": "evidencias\\dis\\codec.dis.txt",
+      "sha256_dis": "8a4d7a9160fdb70ea33f765cb859892f403d0d9e1937f393aaa88786f7b51840",
+      "sha256_pyc": "d0fbf0d81f3ea813bc12306e8cf2625c089e443e232ed05438bda2b63cee6422"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\canal.cpython-312.pyc",
+      "dis": "evidencias\\dis\\canal.dis.txt",
+      "sha256_dis": "38bd2503197a5c55862bad92317521cc676f2d95e2168a90d1fbf4a918b3724e",
+      "sha256_pyc": "4f5139845af64a804694415958aa4495b38acf4436efe930161f20891ff85a92"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\codec_glifos\\__pycache__\\experimentos.cpython-312.pyc",
+      "dis": "evidencias\\dis\\experimentos.dis.txt",
+      "sha256_dis": "d0e1d4d51587f92cb3d4afc5774f53090cf8b76e4a46acef7ea2a0dc91db524c",
+      "sha256_pyc": "0be08ce0e68090cba9dd14fbb019aaaff7fa14e328d3433c9f62e769b363a50d"
+    },
+    {
+      "origem": "02_DESENVOLVIMENTO\\B_Glifos\\__pycache__\\testes_codec_glifos.cpython-312-pytest-9.1.1.pyc",
+      "dis": "evidencias\\dis\\testes_codec_glifos.dis.txt",
+      "sha256_dis": "a3869247840900e0b82445b698c7f0920a7809ee4b8bc1d068548f7b1e83aa11",
+      "sha256_pyc": "7ff4e52ede49aa476e312994b1fdd18dd091be857f1b40d2da3fb53e03bfe0b1"
+    }
+  ],
+  "ok": true
+}
