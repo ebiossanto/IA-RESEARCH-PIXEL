@@ -326,14 +326,14 @@
       "sha256": "03d649780f170fd33b9ee8545910e18859e8a349bc7b7eccd11d8e32fcdbaa97"
     },
     {
-      "bytes": 5250,
+      "bytes": 5649,
       "path": "05_PRODUCAO_E_CERTIFICACAO/PLANO_DE_PENDENCIAS.md",
-      "sha256": "8d0d1c35a17792ad26a21faa57b0b9cf17b79c9833cabac06865be9ee9a82f4c"
+      "sha256": "c1e936a65a62de8ac4fad7c5f02b182add1569a5569df4c361a82c0b99664dad"
     },
     {
-      "bytes": 11431,
+      "bytes": 11847,
       "path": "05_PRODUCAO_E_CERTIFICACAO/REVISAO_CRIPTOGRAFICA_E_SEGURANCA.md",
-      "sha256": "cc5c93827259cf6188d0ad2a2346c858cb5e7a8a9199728658202be81c2fc244"
+      "sha256": "4f04f1f951647a377d6e8dc584ce41b3b68108f31299093864186a18786640bf"
     },
     {
       "bytes": 2706,
@@ -653,17 +653,17 @@
   ],
   "assinatura": {
     "algoritmo": "Ed25519",
-    "assinado_utc": "2026-10-12T17:44:56Z",
-    "assinatura_b64": "PefeIPOb6uw1gR/sKsqDrUDPtGemrmWuzVRj/HnSnRBvHMzOYiMUwe27Y9gy9k/i2OkG/eONml8U2NRzivZ6BQ==",
+    "assinado_utc": "2026-10-12T18:20:42Z",
+    "assinatura_b64": "QItZ7ZelEYkQi2E4FVFMq+xYaLSBkwgCNSWtTzv26cOiTsQJsgPZjRZVAo2YizNYG/rTa8Kod7wpuo2KACrnAA==",
     "chave_publica_sha256": "aab6b2bc6901e4b8fa319e0fd07fd2bd7a4920c7959a77b85b6e34e7e20a4b95"
   },
-  "gerado_utc": "2026-10-12T17:44:56Z",
+  "gerado_utc": "2026-10-12T18:20:41Z",
   "n_arquivos": 129,
   "prev_hash": "f5b756bfea0858eb1b09236471e2ef0f9064b54171bb22fd69212f289c5b7eb3",
   "raizes": [
     "."
   ],
-  "resumo": "4fb165546e834509a8ee80f058bc611e6995ecac56486e56361e22d41ce97e0c",
-  "rotulo": "estado final 2026-10-12: caches fora do manifesto (exclusao por diretorio em qualquer nivel), codec recuperado, auditoria 2x, suite 30 testes",
+  "resumo": "bf358391d11c5394626d33b7d32a377462c397a1956a544c2e6b8da1c8fc596f",
+  "rotulo": "estado final 2026-10-12: codec recuperado, auditoria 2x (11 PASS/2 REFUTADO), cadeia endurecida, incidente de log detectado e revertido",
   "seq": 2
 }

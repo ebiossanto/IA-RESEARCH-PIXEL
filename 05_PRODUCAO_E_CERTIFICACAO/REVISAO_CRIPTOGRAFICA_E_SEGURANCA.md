@@ -115,10 +115,15 @@ Execução de 2026-10-12 (config padrão do `codec.Config`): **13 itens — 11 P
 (657 s e 586 s) com os **mesmos 13 vereditos** e os mesmos achados; A-11/A-12/A-13 usam
 seed fixa `20261011`.
 
-> **Nota de execução (transparência):** um processo legado em background sobrescreveu o
-> `.log` da primeira execução no mesmo caminho; o log atual é o da reexecução completa, e
-> a reprodutibilidade dos vereditos acima é justamente o que torna a perda não fatal.
-> Lição registrada: caminhos de log devem ser únicos por execução (`--data`/carimbo).
+> **Nota de execução (transparência):** **dois** processos legados em background (versões
+> antigas do script, lançados antes das correções) sobrescreveram o `.log` no mesmo
+> caminho — o segundo deles depois do selo final. A cadeia pegou: `verificar --tudo` foi
+> para exit 1 apontando o arquivo alterado, e `git checkout --` restaurou os bytes exatos
+> do commit (árvore limpa, exit 0 de novo). O JSON nunca foi afetado (só é escrito no fim
+> da execução, e os jobs legados morreram antes). **Isto é a cadeia de custódia sendo
+> falseada e passando**: alteração não autorizada de evidência assinada foi detectada em
+> minutos e revertida com prova. Lição registrada: caminhos de log devem ser únicos por
+> execução (`--data`/carimbo), não reutilizados.
 
 ## 5. Achados e severidade
 

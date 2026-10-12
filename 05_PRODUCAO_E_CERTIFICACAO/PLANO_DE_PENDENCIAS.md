@@ -24,11 +24,12 @@ com **comando + evidência** (JSON/log versionado), nunca com afirmação textua
 | **P-14** | Commitar e versionar as evidências de 12/10 | `git status` (tudo untracked) | `git log` contém scripts + evidências + docs; `cadeia_custodia.py verificar --tudo` = 0 após o commit | Baixo | 🟢 **concluído 12/10** (commit na branch `dev`, árvore limpa; selo `manifesto_0002` regerado após a suíte final) |
 | **P-15** | Rotação de página sem estouro de memória | C-01: `rotacao_5graus` ⇒ 1,01 GiB; ≥10° ⇒ 2,1–3,1 GB (`diagnostico_rotacao_pagina`) | rotação de 5° da página inteira com pico < 256 MB e reproduzindo `canal.rotacao` (delta ≤ 1/255) | Médio | 🔴 aberto |
 | **P-16** | Hashes estáveis entre clones (autocrlf × cadeia) | `core.autocrlf=true` reescreveria LF→CRLF e invalidaria os SHA-256 assinados após um clone | `.gitattributes` com `* -text` + `verificar --tudo` = 0 após clone | Baixo | 🟢 **concluído 12/10** (`.gitattributes` aplicado; restam apenas o teste pós-clone) |
+| **P-17** | Logs com nome único por execução | Dois jobs legados sobrescreveram `execucoes/auditoria_codec_2026-10-12.log` (2ª vez detectada pela cadeia: `verificar --tudo` = exit 1 + restauração por `git checkout`) | runner que grava `execucoes/<script>_<carimbo>.log` (ou `--data` obrigatório); reexecutar auditoria e limpar jobs antigos **nunca** mais altera log assinado | Baixo | 🔴 aberto |
 
 ## Ordem de execução sugerida
 
-1. **P-14** (versionar o que já existe — sem isso nada é auditável depois).
-2. **P-03, P-09, P-12, P-08** (baixo esforço, fecham achados abertos).
+1. ~~**P-14** (versionar o que já existe)~~ — concluído 12/10.
+2. **P-17, P-03, P-09, P-12, P-08** (baixo esforço, fecham achados abertos).
 3. **P-04** (decisão de produto sobre indistinguibilidade — bloqueia qualquer texto externo).
 4. **P-02** (memória) e **P-13** (evidência de canal coerente).
 5. **P-01** (rotação — maior déficit funcional).
